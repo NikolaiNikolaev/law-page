@@ -21,9 +21,10 @@
       gtag('js', new Date());
       gtag('config', gaMeasurementId, { 'anonymize_ip': true });
   }
-  if (localStorage.getItem('cookieConsent_NikolaevLaw_v1') === 'true') {
-      loadGoogleAnalytics();
-  }
+  try {
+      var gaConsent = localStorage.getItem('cookieConsent_NikolaevLaw_v1'), gaDate = parseInt(localStorage.getItem('cookieDate_NikolaevLaw_v1') || '0', 10);
+      if (gaConsent === 'true' && gaDate && (new Date().getTime() - gaDate) < 5 * 24 * 60 * 60 * 1000) { loadGoogleAnalytics(); }
+  } catch (err) {}
   document.addEventListener('DOMContentLoaded', function() {
       var acceptBtn = document.getElementById('accept-cookies');
       if (acceptBtn) {
