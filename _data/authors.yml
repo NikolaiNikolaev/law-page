@@ -1,0 +1,28 @@
+# Автори на статиите: ключът е точно това, което е написано в "author:" в началото на статията.
+# Използва се за карето „За автора“ под статиите и за данните за Google.
+"адв. Николай Николаев":
+  id: "nikolay-nikolaev"
+  name_bg: "Адв. Николай Николаев"
+  name_en: "Attorney Nikolay Nikolaev"
+  role_bg: "Основател и управляващ адвокат"
+  role_en: "Founder and Managing Attorney"
+  bio_bg: "Изпълнителни дела и събиране на вземания, корпоративно и търговско право, договори и съдебно представителство."
+  bio_en: "Enforcement and debt collection, corporate and commercial law, contracts and litigation."
+  url_bg: "/kolektiv/advokat-nikolai-nikolaev.html"
+  url_en: "/en/kolektiv-en/advokat-nikolai-nikolaev-en.html"
+  image: "/img/snimka-nikolai.jpg"
+  phone: "+359893440797"
+  phone_display: "0893/440-797"
+"адв. Ива Хайрединска":
+  id: "iva-hairedinska"
+  name_bg: "Адв. Ива Хайрединска"
+  name_en: "Attorney Iva Hairedinska"
+  role_bg: "Старши адвокат"
+  role_en: "Senior Attorney"
+  bio_bg: "Специализира в наказателното, семейното, административното право и вещни спорове."
+  bio_en: "Specialises in criminal, family and administrative law and property disputes."
+  url_bg: "/kolektiv/advokat-iva-hairedinska.html"
+  url_en: "/en/kolektiv-en/advokat-iva-hairedinska-en.html"
+  image: "/img/advokat-iva-hairedinska.jpg"
+  phone: "+359893440799"
+  phone_display: "0893/440-799"

@@ -78,6 +78,11 @@
                     <i class="fa fa-phone" style="color: #7cc576; font-size: 16px; margin-right: 12px; width: 14px; text-align: center;"></i>
                     <a href="tel:+359893440799" style="color: inherit; text-decoration: none;">0893 / 440-799 - адв. Хайрединска</a>
                 </div>
+
+                <div style="display: flex; align-items: center; margin-bottom: 15px; font-size: 13px; color: #555;">
+                    <i class="fa fa-commenting" aria-hidden="true" style="color: #7cc576; font-size: 15px; margin-right: 12px; width: 14px; text-align: center;"></i>
+                    <a href="#" class="viber-link" data-v="797044398953" rel="nofollow" title="Отваря чат във Viber (ако приложението е инсталирано)" style="color: inherit; text-decoration: none;">Viber: 0893 / 440-797</a>
+                </div>
                 
                 <div style="display: flex; align-items: center; margin-bottom: 25px; font-size: 13px; color: #555;">
                     <i class="fa fa-envelope" style="color: #7cc576; font-size: 14px; margin-right: 12px; width: 14px; text-align: center;"></i>
@@ -110,7 +115,7 @@
 </footer>
 
 <div id="cookie-banner" style="display: none; position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(0, 31, 63, 0.95); color: #fff; padding: 15px 0; z-index: 9999; box-shadow: 0 -4px 10px rgba(0,0,0,0.15);">
-    <span id="close-cookie-banner" style="position: absolute; top: 5px; right: 15px; cursor: pointer; color: #aaa; font-size: 28px; line-height: 1; font-family: Arial, sans-serif; transition: color 0.3s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#aaa'" title="Затвори уведомлението">&times;</span>
+    <span id="close-cookie-banner" role="button" tabindex="0" aria-label="Затвори — без бисквитки за анализ" style="position: absolute; top: 5px; right: 15px; cursor: pointer; color: #aaa; font-size: 28px; line-height: 1; font-family: Arial, sans-serif; transition: color 0.3s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#aaa'" title="Затвори уведомлението">&times;</span>
     <div class="container" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-right: 35px;">
         <div style="flex: 1; min-width: 280px; padding-right: 20px; margin-bottom: 10px;">
             <p style="margin: 0; font-size: 13px; color: #e0e0e0; line-height: 1.6; font-family: 'Open Sans', sans-serif;">
@@ -304,6 +309,16 @@
         if (box) box.click();
     });
     $('#marketingLabel, #privacyLabel').css('cursor', 'pointer');
+    // Viber: номерът е записан обърнат и връзката се сглобява чак при клик — така ботовете, които събират номера, не я разпознават
+    $(document).on('click', '.viber-link', function (e) {
+        e.preventDefault();
+        var n = String($(this).data('v')).split('').reverse().join('');
+        window.location.href = 'viber://chat?number=%2B' + n;
+    });
+    // „Х“ на банера за бисквитки работи и с клавиатура
+    $(document).on('keydown', '#close-cookie-banner', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $(this).trigger('click'); }
+    });
 </script>
 
 <script type="text/javascript">

@@ -44,6 +44,18 @@ bg:
     calculator: "/calculator.html"
     index: "/index.html"
     archive: "/novini/arhiv.html"
+  summary_label: "Накратко"
+  faq_title: "Често задавани въпроси"
+  home_label: "Начало"
+  archive_label: "Архив новини"
+  author_label: "Автор"
+  about_author: "За автора"
+  author_profile: "Към профила"
+  related_title: "Свързани статии"
+  read_more: "Прочетете"
+  cat:
+    individuals: { name: "Физически лица", url: "/index.html#fizicheski-lica" }
+    corporate: { name: "Корпоративни клиенти", url: "/index.html#service" }
 
 en:
   code: "EN"
@@ -88,3 +100,15 @@ en:
     calculator: "/en/calculator-en.html"
     index: "/en/index-en.html"
     archive: "/en/novini-en/arhiv-en.html"
+  summary_label: "In brief"
+  faq_title: "Frequently asked questions"
+  home_label: "Home"
+  archive_label: "News archive"
+  author_label: "Author"
+  about_author: "About the author"
+  author_profile: "View profile"
+  related_title: "Related articles"
+  read_more: "Read"
+  cat:
+    individuals: { name: "Individuals", url: "/en/index-en.html#fizicheski-lica" }
+    corporate: { name: "Corporate Clients", url: "/en/index-en.html#service" }

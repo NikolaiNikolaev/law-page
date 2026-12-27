@@ -1,0 +1,17 @@
+{%- comment -%} Каре „За автора“ под статията (данните са в _data/authors.yml). Не се показва, ако статията вече има такова каре (author_card_inline: true). {%- endcomment -%}
+{%- assign au = site.data.authors[page.author] -%}
+{%- if au and page.author_card_inline != true -%}
+{%- assign lang = page.lang | default: "bg" -%}{%- assign t = site.data.i18n[lang] -%}
+{%- if lang == "en" -%}{%- assign au_name = au.name_en -%}{%- assign au_role = au.role_en -%}{%- assign au_bio = au.bio_en -%}{%- assign au_url = au.url_en -%}{%- else -%}{%- assign au_name = au.name_bg -%}{%- assign au_role = au.role_bg -%}{%- assign au_bio = au.bio_bg -%}{%- assign au_url = au.url_bg -%}{%- endif -%}
+<div class="post-author" style="background: #f9f9f9; border: 1px solid #eee; border-radius: 8px; padding: 20px; margin: 10px 0 30px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+    <img src="{{ au.image }}" alt="{{ au_name }}" width="90" height="90" loading="lazy" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.1); flex-shrink: 0;">
+    <div style="flex: 1 1 220px;">
+        <span style="display: block; font-family: 'Montserrat', sans-serif; font-size: 11px; color: #777; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">{{ t.about_author }}</span>
+        <h3 style="font-family: 'Montserrat', sans-serif; font-size: 17px; color: #001F3F; margin: 0 0 5px 0; font-weight: 700; text-transform: none; text-indent: 0;">{{ au_name }}</h3>
+        <span style="display: block; font-size: 13px; color: #2e7d32; margin-bottom: 8px; font-weight: 600;">{{ au_role }}</span>
+        <p style="font-family: 'Open Sans', sans-serif; font-size: 13px; color: #555; line-height: 1.5; margin-bottom: 12px; text-indent: 0; text-align: left;">{{ au_bio }}</p>
+        <a href="{{ au_url }}" style="display: inline-block; padding: 8px 20px; background: #001F3F; color: #fff; text-decoration: none; border-radius: 4px; font-weight: 600; font-family: 'Montserrat', sans-serif; font-size: 12px; text-transform: uppercase; transition: all 0.3s;" onmouseover="this.style.background='#7cc576'" onmouseout="this.style.background='#001F3F'">{{ t.author_profile }}</a>
+        <a href="tel:{{ au.phone }}" style="display: inline-block; margin-left: 10px; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: #001F3F; text-decoration: none;"><i class="fa fa-phone" aria-hidden="true" style="color: #2e7d32; margin-right: 5px;"></i>{{ au.phone_display }}</a>
+    </div>
+</div>
+{%- endif -%}

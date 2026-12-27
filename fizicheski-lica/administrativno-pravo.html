@@ -4,6 +4,20 @@ description: "Правна защита при обжалване на адми�
 lang: bg
 alt_url: /en/fizicheski-lica-en/administrativno-pravo-en.html
 share_image: /img/nakazatelni-postanovlenia.jpg
+service_name: Административно право
+service_cat: individuals
+summary:
+- Обжалваме изрични и мълчаливи откази, както и актове по ЗУТ – разрешения за строеж, ПУП и др.
+- Защитаваме Ви при актове и наказателни постановления на КАТ, Инспекцията по труда, РЗИ, НАП, митниците и общините.
+- Много наказателни постановления имат процесуални пороци и могат да бъдат отменени от съда.
+- Сроковете за обжалване са кратки – действайте веднага след получаване на акта.
+faq:
+- q: Какво е мълчалив отказ?
+  a: Когато административният орган не се произнесе в законовия срок, мълчанието се приравнява на отказ. Той може да бъде обжалван така, както и изричният отказ.
+- q: Струва ли си да обжалвам наказателно постановление?
+  a: Често да. Голяма част от актовете и постановленията страдат от процесуални нарушения, поради които съдът ги отменя. Важно е жалбата да бъде подадена в срок.
+- q: Кои актове могат да се обжалват?
+  a: Заповеди, откази и разрешения на кмет, министър, главен архитект и други органи, както и наказателни постановления на контролните органи.
 ---
 <!doctype html>
 <html lang="bg">
@@ -24,6 +38,7 @@ share_image: /img/nakazatelni-postanovlenia.jpg
 <body>
 
 {% include header.html %}
+<main id="main-content">
 
     <header class="header" style="padding: 160px 0 120px 0; background: url(../img/nakazatelni-postanovlenia.jpg) center/cover no-repeat fixed; position: relative; margin-bottom: 50px;">
         <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.6); z-index: 0;"></div>
@@ -49,6 +64,8 @@ share_image: /img/nakazatelni-postanovlenia.jpg
                         <span style="margin: 0 8px; color: #ccc;">&raquo;</span> 
                         <span style="color: #7cc576; font-weight: 700;">Административно право</span>
                     </div>
+
+                    {% include ai-summary.html %}
                     
                     <h2 style="margin-bottom: 20px; margin-top: 0; font-size: 28px; text-align: left; text-transform: uppercase; color: #111; letter-spacing: -0.5px; font-weight: 700; font-family: 'Montserrat', sans-serif;">
                         Административно право и процес
@@ -82,6 +99,8 @@ share_image: /img/nakazatelni-postanovlenia.jpg
                             <li style="margin-bottom: 10px;">Общински инспекторати и други контролни органи.</li>
                         </ul>
                     </div>
+
+                    {% include page-faq.html %}
 
                     <div style="margin-top: 20px; padding-top: 25px; border-top: 1px solid #eee; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
                         
@@ -217,6 +236,7 @@ share_image: /img/nakazatelni-postanovlenia.jpg
     });
     </script>
 
-    {% include footer.html %}
+    </main>
+{% include footer.html %}
 </body>
 </html>

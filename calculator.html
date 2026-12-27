@@ -65,6 +65,7 @@ alt_url: /en/calculator-en.html
 <body>
 
 {% include header.html %}
+<main id="main-content">
 
     <header class="header" style="padding: 160px 0 110px 0; background: linear-gradient(180deg, #001F3F 0%, #013058 100%); position: relative; margin-bottom: 50px;">
         <div class="container">
@@ -315,7 +316,8 @@ alt_url: /en/calculator-en.html
         </div>
     </section>
 
-    {% include footer.html %}
+    </main>
+{% include footer.html %}
 
 <script>
 const EUR_RATE = 1.95583; // фиксиран курс BGN/EUR

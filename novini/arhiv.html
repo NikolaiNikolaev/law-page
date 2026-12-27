@@ -14,6 +14,7 @@ share_image: /img/arhiv.jpg
 <body>
 
 {% include header.html %}
+<main id="main-content">
 
     <header class="header" style="padding: 180px 0 150px 0; background: url(/img/arhiv.jpg) center center / cover no-repeat !important; position: relative; margin-bottom: 50px;">
         <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.1); z-index: 0;"></div>
@@ -89,7 +90,8 @@ share_image: /img/arhiv.jpg
         </div>
     </section>
 
-    {% include footer.html %}
+    </main>
+{% include footer.html %}
 
     <script type="text/javascript">
     $(window).on('load', function(){

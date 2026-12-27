@@ -3,6 +3,20 @@ title: "Абонаментно правно обслужване | Адвока�
 description: "Абонаментно правно обслужване за Вашия бизнес: приоритетна реакция, предвидими разходи и пълна превенция от адвокатската кантора на адв. Николай Николаев."
 lang: bg
 alt_url: /en/korporativni-klienti-en/abonamentno-obsluzhvane-en.html
+service_name: Абонаментно правно обслужване
+service_cat: corporate
+summary:
+- Фиксирана месечна такса и приоритетен достъп до адвокатски екип.
+- 'Планове: „Старт“ (10 часа месечно), „Бизнес“ (20 часа месечно) и „Индивидуален“ (по договаряне).'
+- 'Превенция: преглед на договори, трудови документи и съдействие при проверки.'
+- Процесуалното представителство по дела не е включено в абонаментните часове, но абонатите получават преференциална отстъпка.
+faq:
+- q: Какво включва абонаментното правно обслужване?
+  a: Приоритетни консултации, изготвяне и преглед на договори, трудовоправни въпроси и други услуги според избрания план – „Старт“, „Бизнес“ или „Индивидуален“.
+- q: Включени ли са съдебните дела?
+  a: Не. Съгласно Закона за адвокатурата процесуалното представителство по искови дела и някои нотариални производства не се покриват от абонаментните часове, но абонатите получават преференциална отстъпка от хонорара.
+- q: Как да получа оферта?
+  a: Натиснете „Поискай оферта“ при избрания план и попълнете формата – ще се свържем с Вас.
 ---
 <!doctype html>
 <html lang="bg">
@@ -13,6 +27,7 @@ alt_url: /en/korporativni-klienti-en/abonamentno-obsluzhvane-en.html
 <body>
 
 {% include header.html %}
+<main id="main-content">
 
     <header class="header" style="padding: 160px 0 120px 0; background: url(../img/финал.jpg) center/cover no-repeat fixed; position: relative; margin-bottom: 50px;">
         <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.6); z-index: 0;"></div>
@@ -38,6 +53,8 @@ alt_url: /en/korporativni-klienti-en/abonamentno-obsluzhvane-en.html
                         <span style="margin: 0 8px; color: #ccc;">&raquo;</span> 
                         <span style="color: #7cc576; font-weight: 700;">Абонаментно обслужване</span>
                     </div>
+
+                    {% include ai-summary.html %}
                     
                     <p style="font-size: 16px; line-height: 1.8; color: #444; margin-bottom: 20px; text-align: justify;">
                         Абонаментното правно обслужване е стратегическо решение за всеки модерен бизнес, 
@@ -160,6 +177,12 @@ alt_url: /en/korporativni-klienti-en/abonamentno-obsluzhvane-en.html
                             клиент (абонат), Вие получавате <strong>ексклузивна преференциална отстъпка до 20%</strong> от стандартните ни 
                             адвокатски хонорари за водене на дела.</em>
                     </p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-10 col-md-offset-1">
+                    {% include page-faq.html %}
                 </div>
             </div>
 
@@ -388,4 +411,5 @@ alt_url: /en/korporativni-klienti-en/abonamentno-obsluzhvane-en.html
     });
     </script>
 
-    {% include footer.html %}
+    </main>
+{% include footer.html %}

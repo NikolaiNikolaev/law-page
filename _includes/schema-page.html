@@ -1,0 +1,113 @@
+{%- comment -%}
+  Данни за Google и AI търсачките за конкретната страница (автоматично, от началото на страницата):
+  статия (BlogPosting), услуга (Service), адвокат (Person), навигационна пътека (BreadcrumbList) и ЧЗВ (FAQPage).
+{%- endcomment -%}
+{%- assign lang = page.lang | default: "bg" -%}{%- assign t = site.data.i18n[lang] -%}
+{%- assign path = page.url | replace: "/index.html", "/" -%}
+{%- assign abs = site.url | append: path -%}
+{%- assign home_abs = site.url | append: t.home -%}
+{%- if page.layout == "post" -%}
+{%- assign au = site.data.authors[page.author] -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "{{ abs }}#article",
+  "mainEntityOfPage": "{{ abs }}",
+  "headline": {{ page.title | strip | jsonify }},
+  "description": {{ page.description | strip_newlines | strip | jsonify }},
+  "image": "{{ site.url }}/img/{{ page.image }}",
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  "dateModified": "{{ page.last_modified | default: page.date | date_to_xmlschema }}",
+  "inLanguage": "{{ lang }}",
+  {%- if page.category %}
+  "articleSection": {{ page.category | jsonify }},
+  {%- endif %}
+  "author": {
+    "@type": "Person",
+    {%- if au %}
+    "@id": "https://nikolaevlaw.com/#{{ au.id }}",
+    "name": {% if lang == "en" %}{{ au.name_en | jsonify }}{% else %}{{ au.name_bg | jsonify }}{% endif %},
+    "url": "{{ site.url }}{% if lang == 'en' %}{{ au.url_en }}{% else %}{{ au.url_bg }}{% endif %}"
+    {%- else %}
+    "name": {{ page.author | default: t.attorney | jsonify }}
+    {%- endif %}
+  },
+  "publisher": {"@id": "https://nikolaevlaw.com/#kantora"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": {{ t.home_label | jsonify }}, "item": "{{ home_abs }}"},
+    {"@type": "ListItem", "position": 2, "name": {{ t.archive_label | jsonify }}, "item": "{{ site.url }}{{ t.url.archive }}"},
+    {"@type": "ListItem", "position": 3, "name": {{ page.title | strip | jsonify }}, "item": "{{ abs }}"}
+  ]
+}
+</script>
+{%- elsif page.service_name -%}
+{%- assign cat = t.cat[page.service_cat] -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "{{ abs }}#service",
+  "name": {{ page.service_name | jsonify }},
+  "serviceType": {{ page.service_name | jsonify }},
+  "description": {{ page.description | strip_newlines | strip | jsonify }},
+  "url": "{{ abs }}",
+  "provider": {"@id": "https://nikolaevlaw.com/#kantora"},
+  "areaServed": [{"@type": "City", "name": {% if lang == "en" %}"Sofia"{% else %}"София"{% endif %}}, {"@type": "Country", "name": {% if lang == "en" %}"Bulgaria"{% else %}"България"{% endif %}}],
+  "availableLanguage": ["bg", "en"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": {{ t.home_label | jsonify }}, "item": "{{ home_abs }}"},
+    {%- if cat %}
+    {"@type": "ListItem", "position": 2, "name": {{ cat.name | jsonify }}, "item": "{{ site.url }}{{ cat.url }}"},
+    {"@type": "ListItem", "position": 3, "name": {{ page.service_name | jsonify }}, "item": "{{ abs }}"}
+    {%- else %}
+    {"@type": "ListItem", "position": 2, "name": {{ page.service_name | jsonify }}, "item": "{{ abs }}"}
+    {%- endif %}
+  ]
+}
+</script>
+{%- elsif page.person -%}
+{%- assign au = site.data.authors[page.person] -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://nikolaevlaw.com/#{{ au.id }}",
+  "name": {% if lang == "en" %}{{ au.name_en | remove: "Attorney " | jsonify }}{% else %}{{ au.name_bg | remove: "Адв. " | jsonify }}{% endif %},
+  "jobTitle": {% if lang == "en" %}{{ au.role_en | jsonify }}{% else %}{{ au.role_bg | jsonify }}{% endif %},
+  "description": {% if lang == "en" %}{{ au.bio_en | jsonify }}{% else %}{{ au.bio_bg | jsonify }}{% endif %},
+  "image": "{{ site.url }}{{ au.image }}",
+  "url": "{{ abs }}",
+  "telephone": "{{ au.phone }}",
+  "email": "kantora.nikolaev@gmail.com",
+  "worksFor": {"@id": "https://nikolaevlaw.com/#kantora"},
+  "memberOf": {"@type": "Organization", "name": {% if lang == "en" %}"Sofia Bar Association"{% else %}"Софийска адвокатска колегия"{% endif %}},
+  "knowsLanguage": ["bg", "en"]
+}
+</script>
+{%- endif -%}
+{%- if page.faq %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for item in page.faq %}
+    {"@type": "Question", "name": {{ item.q | strip | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ item.a | strip | jsonify }}}}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>
+{%- endif -%}

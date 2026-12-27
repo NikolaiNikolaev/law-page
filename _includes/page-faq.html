@@ -1,0 +1,29 @@
+{%- comment -%}
+  Често задавани въпроси с падащо меню (същият вид като на началната страница).
+  Въпросите се пишат в началото на страницата/статията като:
+    faq:
+    - q: "Въпрос?"
+      a: "Отговор."
+  Данните за Google (FAQPage) се добавят автоматично от schema-page.html.
+  faq_inline: true = въпросите вече са написани в самия текст (показват се само данните за Google).
+{%- endcomment -%}
+{%- if page.faq and page.faq_inline != true -%}
+{%- assign lang = page.lang | default: "bg" -%}{%- assign t = site.data.i18n[lang] -%}
+<div id="faq" class="page-faq" style="margin: 10px 0 35px 0; padding-bottom: 0 !important;">
+    <h2 style="font-family: 'Montserrat', sans-serif; font-size: 24px; color: #001F3F; font-weight: 700; text-align: left; text-transform: none; letter-spacing: 0; margin: 0 0 15px 0; padding: 0; text-indent: 0; display: block;">{{ t.faq_title }}</h2>
+    <div class="panel-group" id="faq-accordion" role="tablist" aria-multiselectable="true">
+        {%- for item in page.faq %}
+        <div class="panel panel-default">
+            <div class="panel-heading" role="tab" id="faq-h{{ forloop.index }}">
+                <h3 class="panel-title" style="margin: 0; text-transform: none; text-indent: 0;">
+                    <a{% unless forloop.first %} class="collapsed"{% endunless %} role="button" data-toggle="collapse" data-parent="#faq-accordion" href="#faq-c{{ forloop.index }}" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="faq-c{{ forloop.index }}">{{ item.q }}</a>
+                </h3>
+            </div>
+            <div id="faq-c{{ forloop.index }}" class="panel-collapse collapse{% if forloop.first %} in{% endif %}" role="tabpanel" aria-labelledby="faq-h{{ forloop.index }}">
+                <div class="panel-body">{{ item.a }}</div>
+            </div>
+        </div>
+        {%- endfor %}
+    </div>
+</div>
+{%- endif -%}

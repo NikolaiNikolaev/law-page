@@ -1,0 +1,27 @@
+{%- comment -%} „Свързани статии“: до 3 статии от същата категория, допълнени с най-новите. {%- endcomment -%}
+{%- assign lang = page.lang | default: "bg" -%}{%- assign t = site.data.i18n[lang] -%}
+{%- if lang == "en" -%}{%- assign pool = site.posts_en | sort: "date" | reverse -%}{%- else -%}{%- assign pool = site.posts -%}{%- endif -%}
+{%- assign picked = "" -%}{%- assign shown = 0 -%}
+{%- capture cards -%}
+{%- for p in pool -%}
+  {%- if shown < 3 and p.url != page.url and p.category_link == page.category_link -%}
+    {%- assign picked = picked | append: "|" | append: p.url -%}{%- assign shown = shown | plus: 1 -%}
+    {%- include related-card.html post=p -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- for p in pool -%}
+  {%- assign key = "|" | append: p.url -%}
+  {%- if shown < 3 and p.url != page.url -%}{%- unless picked contains key -%}
+    {%- assign picked = picked | append: key -%}{%- assign shown = shown | plus: 1 -%}
+    {%- include related-card.html post=p -%}
+  {%- endunless -%}{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 %}
+<div class="related-posts" style="margin: 10px 0 30px 0;">
+    <h2 style="font-family: 'Montserrat', sans-serif; font-size: 20px; color: #001F3F; font-weight: 700; text-align: left; text-transform: none; letter-spacing: 0; margin: 0 0 15px 0; padding: 0; text-indent: 0; display: block;">{{ t.related_title }}</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+{{ cards }}
+    </div>
+</div>
+{%- endif -%}

@@ -1,0 +1,15 @@
+{%- comment -%}
+  Каре „Накратко“: 3–4 изречения с най-важното от страницата (за читателите, Google и AI търсачките).
+  Текстът се пише в началото на страницата/статията като:  summary: [ "…", "…" ]
+{%- endcomment -%}
+{%- if page.summary -%}
+{%- assign lang = page.lang | default: "bg" -%}{%- assign t = site.data.i18n[lang] -%}
+<div class="ai-summary" style="background-color: #f4f7f9; border-left: 4px solid #7cc576; padding: 20px 25px; margin: 0 0 30px 0; border-radius: 0 4px 4px 0;">
+    <h2 style="font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700; color: #001F3F; text-transform: uppercase; letter-spacing: 0.5px; text-align: left; margin: 0 0 10px 0; padding: 0; text-indent: 0; display: block;">{{ t.summary_label }}</h2>
+    <ul style="margin: 0; padding-left: 20px; font-family: 'Open Sans', sans-serif; font-size: 15px; line-height: 1.7; color: #333; text-align: left;">
+        {%- for item in page.summary %}
+        <li style="margin-bottom: 6px;">{{ item }}</li>
+        {%- endfor %}
+    </ul>
+</div>
+{%- endif -%}
