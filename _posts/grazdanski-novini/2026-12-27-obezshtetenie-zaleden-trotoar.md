@@ -180,44 +180,44 @@ faq:
 ## Често задавани въпроси
 
 <div id="faq">
-    <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+    <div class="panel-group" id="accordion">
         <div class="panel panel-default">
-            <div class="panel-heading" role="tab" id="headingOne">
+            <div class="panel-heading" id="headingOne">
                 <h4 class="panel-title">
                     <a role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
                         Мога ли да съдя общината, ако нямам свидетели?
                     </a>
                 </h4>
             </div>
-            <div id="collapseOne" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="headingOne">
+            <div id="collapseOne" class="panel-collapse collapse in" aria-labelledby="headingOne">
                 <div class="panel-body">
                     Да, но доказването е по-трудно. Тогава най-важни стават снимките, записите от камери и медицинските документи от същия ден, в които е отбелязано къде и как сте паднали.
                 </div>
             </div>
         </div>
         <div class="panel panel-default">
-            <div class="panel-heading" role="tab" id="headingTwo">
+            <div class="panel-heading" id="headingTwo">
                 <h4 class="panel-title">
                     <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
                         Трябва ли първо да подам жалба до общината?
                     </a>
                 </h4>
             </div>
-            <div id="collapseTwo" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingTwo">
+            <div id="collapseTwo" class="panel-collapse collapse" aria-labelledby="headingTwo">
                 <div class="panel-body">
                     Не, искът може да се предяви направо в съда. Писмената покана до общината е по желание и може да доведе до споразумение без дело.
                 </div>
             </div>
         </div>
         <div class="panel panel-default">
-            <div class="panel-heading" role="tab" id="headingThree">
+            <div class="panel-heading" id="headingThree">
                 <h4 class="panel-title">
                     <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
                         Ще намалят ли обезщетението, ако съм бил с неподходящи обувки?
                     </a>
                 </h4>
             </div>
-            <div id="collapseThree" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
+            <div id="collapseThree" class="panel-collapse collapse" aria-labelledby="headingThree">
                 <div class="panel-body">
                     Възможно е. Съдът преценява дали сте вървели внимателно и дали обувките ви са били подходящи за сезона. Ако приеме, че сте допринесли за падането, може да намали сумата.
                 </div>
@@ -234,7 +234,7 @@ faq:
     <img src="/img/advokat-iva-hairedinska.jpg" alt="Адвокат Ива Хайрединска" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.1); flex-shrink: 0;">
     <div style="flex: 1;">
         <h4 style="font-size: 17px; color: #001F3F; margin: 0 0 5px 0;">Адв. Ива Хайрединска</h4>
-        <span style="display: block; font-size: 13px; color: #7cc576; margin-bottom: 8px;">Старши адвокат</span>
+        <span style="display: block; font-size: 13px; color: #2e7d32; margin-bottom: 8px; font-weight: 600;">Старши адвокат</span>
         <p style="font-family: 'Open Sans', sans-serif; font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 12px; text-indent: 0; text-align: left;">Специализира в наказателното, семейното, административното право и вещни спорове.</p>
         <a href="/kolektiv/advokat-iva-hairedinska.html" style="display: inline-block; padding: 8px 20px; background: #001F3F; color: #fff; text-decoration: none; border-radius: 4px; font-weight: 600; font-family: 'Montserrat', sans-serif; font-size: 12px; text-transform: uppercase; transition: all 0.3s;" onmouseover="this.style.background='#7cc576'" onmouseout="this.style.background='#001F3F'">Към профила</a>
     </div>
