@@ -56,6 +56,17 @@ bg:
   cat:
     individuals: { name: "Физически лица", url: "/index.html#fizicheski-lica" }
     corporate: { name: "Корпоративни клиенти", url: "/index.html#service" }
+  js:
+    required: "Това поле е задължително"
+    min5: "Моля, въведете поне 5 знака."
+    min10: "Моля, въведете съобщение от поне 10 знака."
+    phone: "Моля, въведете валиден телефон (поне 8 знака, само цифри, +, -, /)."
+    email: "Моля, въведете валиден имейл адрес."
+    sending: "Изпращане..."
+    error: "Възникна грешка при изпращането. Моля, опитайте отново."
+    locale: "bg-BG"
+  post_banner: "Правни новини и анализи"
+  share_unsupported: "Вашето устройство не поддържа системно меню за споделяне. Моля, копирайте линка."
 
 en:
   code: "EN"
@@ -112,3 +123,14 @@ en:
   cat:
     individuals: { name: "Individuals", url: "/en/index-en.html#fizicheski-lica" }
     corporate: { name: "Corporate Clients", url: "/en/index-en.html#service" }
+  js:
+    required: "This field is required"
+    min5: "Please enter at least 5 characters."
+    min10: "Please enter a message of at least 10 characters."
+    phone: "Please enter a valid phone number (at least 8 characters: digits, +, -, /)."
+    email: "Please enter a valid email address."
+    sending: "Sending..."
+    error: "An error occurred while sending. Please try again."
+    locale: "en-GB"
+  post_banner: "Legal News and Analysis"
+  share_unsupported: "Your device does not support the system share menu. Please copy the link."

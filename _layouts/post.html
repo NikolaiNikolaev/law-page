@@ -31,7 +31,7 @@
         <div class="container" style="position: relative; z-index: 1;">
             <div class="animated fadeInDown delay-02s">
                 <div class="h1" style="font-family: 'Montserrat',sans-serif; font-size: 42px; font-weight: 400; color: #fff; margin: 0; text-transform: uppercase; text-align: center; letter-spacing: -1px;">
-                    Правни новини и анализи
+                    {{ t.post_banner }}
                 </div>
             </div> 
         </div>
@@ -62,7 +62,7 @@
                         </div>
                         <div style="margin-right: 25px; margin-top: 5px; margin-bottom: 5px;">
                             <i class="fa fa-user" style="color: #ccc; margin-right: 6px; font-size: 14px;"></i>
-                            {{ t.author_label }}: <span style="color: #001F3F; font-weight: 700;">{{ page.author }}</span>
+                            {{ t.author_label }}: <span style="color: #001F3F; font-weight: 700;">{%- assign au = site.data.authors[page.author] -%}{%- if lang == "en" and au -%}{{ au.name_en }}{%- else -%}{{ page.author }}{%- endif -%}</span>
                         </div>
                         <div style="margin-top: 5px; margin-bottom: 5px; font-weight: 600;">
                             <i class="fa fa-calendar" style="color: #ccc; margin-right: 6px; font-size: 14px;"></i>
@@ -84,7 +84,7 @@
 
                 </div>
 
-                {% include sidebar.html %}
+                {% if lang == "en" %}{% include sidebar-en.html %}{% else %}{% include sidebar.html %}{% endif %}
                 
             </div>
         </div>
@@ -102,9 +102,9 @@
                             text: {{ page.description | jsonify }},
                             url: window.location.href
                         });
-                    } catch (err) { console.log('Споделянето беше отказано.'); }
+                    } catch (err) { console.log('share cancelled'); }
                 } else {
-                    alert('Вашето устройство не поддържа системно меню за споделяне. Моля, копирайте линка.');
+                    alert({{ t.share_unsupported | jsonify }});
                 }
             });
         }
@@ -112,6 +112,6 @@
     </script>
 
     </main>
-{% include footer.html %}
+{% if lang == "en" %}{% include footer-en.html %}{% else %}{% include footer.html %}{% endif %}
 </body>
 </html>

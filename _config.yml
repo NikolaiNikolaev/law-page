@@ -9,3 +9,15 @@ defaults:
     values:
       lang: "bg"
       og_type: "article"
+  - scope:
+      path: ""
+      type: "posts_en"
+    values:
+      lang: "en"
+      og_type: "article"
+      layout: "post"
+
+# Английските статии (папка _posts_en) — излизат на адресите от "permalink" във всяка статия
+collections:
+  posts_en:
+    output: true
