@@ -140,19 +140,25 @@
 
     <!-- Гражданско право -->
     <url>
-        <loc>https://nikolaevlaw.com/novini/grazhdanski-novini/skriti-tejesti-nedvijim-imot.html</loc>
+        <loc>https://nikolaevlaw.com/novini/grazdanski-novini/obezshtetenie-zaleden-trotoar.html</loc>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://nikolaevlaw.com/novini/grazdanski-novini/skriti-tejesti-nedvijim-imot.html</loc>
         <lastmod>2025-10-03</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://nikolaevlaw.com/novini/grazhdanski-novini/lichen-falit.html</loc>
+        <loc>https://nikolaevlaw.com/novini/grazdanski-novini/lichen-falit.html</loc>
         <lastmod>2026-01-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://nikolaevlaw.com/novini/grazhdanski-novini/zashtita-izpalnitelno.html</loc>
+        <loc>https://nikolaevlaw.com/novini/grazdanski-novini/zashtita-izpalnitelno.html</loc>
         <lastmod>2026-02-05</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
