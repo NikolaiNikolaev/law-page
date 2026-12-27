@@ -751,7 +751,7 @@ alt_url: /en/index-en.html
 							<div style="margin-bottom: 10px; text-align: left; display: flex; align-items: flex-start;">
 							    <span id="privacyCheckbox" class="custom-checkbox" role="checkbox" tabindex="0" aria-checked="false" aria-required="true" aria-labelledby="privacyLabel" style="width: 16px; height: 16px; border: 2px solid #aaa; border-radius: 3px; display: inline-block; margin-right: 10px; flex-shrink: 0; margin-top: 2px; background: #fff; text-align: center; line-height: 12px; font-size: 12px; color: #7cc576; cursor: pointer; transition: all 0.2s;" onclick="this.classList.toggle('checked'); document.getElementById('privacyConsentHidden').checked = !document.getElementById('privacyConsentHidden').checked; document.getElementById('privacyValidationMsg').style.display = 'none';"></span>
 							    <span id="privacyLabel" style="font-size: 13px; color: #555;">Запознат/а съм и приемам <a href="privacy-policy.html" target="_blank" style="color: #7cc576; text-decoration: underline;">Политиката за поверителност</a> на Адвокатската кантора на Адвокат Николай Николаев. <span style="color: red; font-size: 16px; line-height: 1;">*</span></span>
-							    <input type="checkbox" id="privacyConsentHidden" name="privacy_consent" value="yes" required style="display: none;">
+							    <input type="checkbox" id="privacyConsentHidden" name="privacy_consent" value="yes" style="display: none;">
 							</div>
 							
 							<div id="privacyValidationMsg" class="validation-msg" style="color: red; font-size: 11px; margin-top: 5px; display: none; text-align: left;">Моля, съгласете се с Политиката за поверителност.</div>
@@ -773,8 +773,8 @@ alt_url: /en/index-en.html
 		(function() {
 		    // При зареждане гарантираме, че и двете квадратчета са изчистени
 		    window.addEventListener('load', function() {
-		        var marketingSpan = document.querySelector('#marketingConsentHidden').previousElementSibling;
-		        var privacySpan = document.querySelector('#privacyConsentHidden').previousElementSibling;
+		        var marketingSpan = document.getElementById('marketingCheckbox');
+		        var privacySpan = document.getElementById('privacyCheckbox');
 		        if (marketingSpan) { marketingSpan.classList.remove('checked'); marketingSpan.setAttribute('aria-checked', 'false'); }
 		        if (privacySpan) { privacySpan.classList.remove('checked'); privacySpan.setAttribute('aria-checked', 'false'); }
 		        document.getElementById('marketingConsentHidden').checked = false;

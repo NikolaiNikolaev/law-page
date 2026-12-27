@@ -277,13 +277,12 @@
     </div>
 </div>
 
-<script type="text/javascript" src="/js/jquery.1.8.3.min.js?v={{ site.time | date: '%s' }}"></script>
-<script type="text/javascript" src="/js/bootstrap.js?v={{ site.time | date: '%s' }}"></script>
-<script type="text/javascript" src="/js/jquery-scrolltofixed.js?v={{ site.time | date: '%s' }}"></script>
+<script type="text/javascript" src="/js/jquery-3.7.1.min.js"></script>
+<script type="text/javascript" src="/js/jquery-migrate-3.5.2.min.js"></script>
+<script type="text/javascript" src="/js/bootstrap-3.4.1.min.js"></script>
 <script type="text/javascript" src="/js/jquery.easing.1.3.js?v={{ site.time | date: '%s' }}"></script>
 <script type="text/javascript" src="/js/jquery.isotope.js?v={{ site.time | date: '%s' }}"></script>
 <script type="text/javascript" src="/js/wow.js?v={{ site.time | date: '%s' }}"></script>
-<script type="text/javascript" src="/js/classie.js?v={{ site.time | date: '%s' }}"></script>
 
 <script type="text/javascript">
     // Стрелките на ЧЗВ следват отворения/затворения отговор
@@ -298,6 +297,13 @@
     $(document).on('click', '.custom-checkbox', function () {
         this.setAttribute('aria-checked', this.classList.contains('checked') ? 'true' : 'false');
     });
+    // Кликът върху текста до отметката също я слага/маха (без връзката към Политиката)
+    $(document).on('click', '#marketingLabel, #privacyLabel', function (e) {
+        if ($(e.target).closest('a').length) return;
+        var box = document.getElementById(this.id.replace('Label', 'Checkbox'));
+        if (box) box.click();
+    });
+    $('#marketingLabel, #privacyLabel').css('cursor', 'pointer');
 </script>
 
 <script type="text/javascript">
@@ -459,28 +465,23 @@
                 }
             });
 
-                                   // Проверка за поверителност (Гарантирано работи)
-            var privacyCheckbox = document.getElementById('privacyConsentHidden');
+            // Съгласие с Политиката за поверителност — проверява се отметката на ТАЗИ форма
+            // (по-рано се проверяваше тази от контактната форма и заявката за час от началната страница не се изпращаше)
+            var privacyCheckbox = $form.find('input[name="privacy_consent"]')[0];
             if (privacyCheckbox && !privacyCheckbox.checked) {
                 hasErrors = true;
-                $('#privacyValidationMsg').show();
-            } else if (privacyCheckbox && privacyCheckbox.checked) {
-                // Ако е отметнато, се уверяваме, че скритото поле ще бъде изпратено
-                $form.find('input[name="privacy_consent"]').remove();
-                $form.append('<input type="hidden" name="privacy_consent" value="yes">');
+                $form.find('#privacyValidationMsg').show();
             }
-            
-            // Проверка за маркетингово съгласие (Не е задължително)
-            var marketingCheckbox = document.getElementById('marketingConsentHidden');
-            $form.find('input[name="marketing_consent"]').remove();
-            if (marketingCheckbox && marketingCheckbox.checked) {
-                $form.append('<input type="hidden" name="marketing_consent" value="yes">');
-            }
+            // Отметнатите полета (вкл. съгласието за новини) се изпращат автоматично заедно с формата
 
             // Ако има грешки, спира изпращането, но бутонът остава активен!
             if (hasErrors) return false;
 
             $btn.text('Изпращане...').prop('disabled', true).css('opacity', '0.7');
+            // Скритите полета за време (досега оставаха празни)
+            var sentAt = new Date();
+            $form.find('#submission-time').val(sentAt.toISOString());
+            $form.find('#local-time').val(sentAt.toLocaleString('bg-BG'));
 
             $.ajax({
                 url: $form.attr('action'),
@@ -490,6 +491,7 @@
                 dataType: 'json',
                 success: function() {
                     $form[0].reset();
+                    $form.find('.custom-checkbox').removeClass('checked').attr('aria-checked', 'false');
                     $form.find('.validation-msg').hide();
                     $form.find('input, select, textarea').css('border-color', '#ddd');
                     $btn.text(originalText).prop('disabled', false).css('opacity', '1');
@@ -614,7 +616,10 @@
         }
     }, 40);
 
-    window.addEventListener('load', function() {
+    // Завършва при пълно зареждане, но най-късно след 4 секунди — за да не остане страницата закрита,
+    // ако някой външен ресурс (шрифт, карта, анализ) се бави
+    function finishPreloader() {
+        if (isLoaded) return;
         isLoaded = true;
         clearInterval(timer);
         
@@ -631,7 +636,9 @@
                 }
             }
         }, 15);
-    });
+    }
+    window.addEventListener('load', finishPreloader);
+    setTimeout(finishPreloader, 4000);
 
     function updatePreloader(percent) {
         if (percentText) percentText.innerText = percent + '%';
