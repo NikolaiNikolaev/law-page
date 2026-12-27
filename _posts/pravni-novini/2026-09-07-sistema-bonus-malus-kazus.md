@@ -7,6 +7,7 @@ author: "адв. Николай Николаев"
 category: "Правни новини"
 category_link: "novini"
 permalink: /novini/pravni-novini/sistema-bonus-malus-kazus.html
+alt_url: /en/novini-en/pravni-novini-en/sistema-bonus-malus-kazus-en.html
 seo_title: Собственик, застраховащ и ползвател при „Бонус-малус“
 summary:
 - Собственикът притежава автомобила, застраховащият сключва договора и плаща премията, а ползвателят го управлява.

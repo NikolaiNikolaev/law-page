@@ -7,6 +7,7 @@ author: "адв. Ива Хайрединска"
 category: "Правни новини"
 category_link: "novini"
 permalink: /novini/pravni-novini/dopulnitelno-pensionno-osigurqvane.html
+alt_url: /en/novini-en/pravni-novini-en/dopulnitelno-pensionno-osigurqvane-en.html
 seo_title: 'Допълнително пенсионно осигуряване: промените от 2026 г.'
 summary:
 - 'Въвежда се мултифондова система с три подфонда: консервативен, балансиран и динамичен.'

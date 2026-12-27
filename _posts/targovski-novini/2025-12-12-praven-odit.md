@@ -7,6 +7,7 @@ author: "адв. Николай Николаев"
 category: "Търговско право"
 category_link: "targovski"
 permalink: /novini/targovski-novini/praven-odit.html
+alt_url: /en/novini-en/targovski-novini-en/praven-odit-en.html
 seo_title: Правен одит (Due Diligence) при покупка на бизнес
 summary:
 - Като нов собственик наследявате не само активите, но и задълженията на дружеството.

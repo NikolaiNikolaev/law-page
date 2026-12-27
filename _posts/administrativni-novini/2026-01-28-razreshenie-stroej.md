@@ -7,6 +7,7 @@ author: "адв. Николай Николаев"
 category: "Административно право"
 category_link: "administrativni"
 permalink: /novini/administrativni-novini/razreshenie-stroej.html
+alt_url: /en/novini-en/administrativni-novini-en/razreshenie-stroej-en.html
 seo_title: Отказ или мълчание за разрешение за строеж – как да обжалвате
 summary:
 - И изричният отказ, и мълчанието на администрацията (мълчалив отказ) по ЗУТ могат да бъдат обжалвани.

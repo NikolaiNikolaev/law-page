@@ -7,6 +7,7 @@ author: "адв. Николай Николаев"
 category: "Търговско право"
 category_link: "targovski"
 permalink: /novini/targovski-novini/prevalutirane.html
+alt_url: /en/novini-en/targovski-novini-en/prevalutirane-en.html
 seo_title: Превалутиране на капитала от лева в евро за ООД и АД
 summary:
 - Търговските дружества (ООД, ЕООД, АД, ЕАД и др.) трябва да превалутират капитала си от лева в евро.

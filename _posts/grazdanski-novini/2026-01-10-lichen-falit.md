@@ -7,6 +7,7 @@ author: "адв. Николай Николаев"
 category: "Гражданско право"
 category_link: "grazhdanski"
 permalink: /novini/grazdanski-novini/lichen-falit.html
+alt_url: /en/novini-en/grazdanski-novini-en/lichen-falit-en.html
 seo_title: Личен фалит в България – условия, ползи и процедура
 summary:
 - Процедурата е достъпна за физически лица (включително предприемачи), които са неплатежоспособни.

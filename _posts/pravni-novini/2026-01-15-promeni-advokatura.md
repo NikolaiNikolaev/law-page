@@ -7,6 +7,7 @@ author: "адв. Николай Николаев"
 category: "Правни новини"
 category_link: "novini"
 permalink: /novini/pravni-novini/promeni-advokatura.html
+alt_url: /en/novini-en/pravni-novini-en/promeni-advokatura-en.html
 seo_title: Промени в Закона за адвокатурата относно рекламата
 summary:
 - Пълната забрана за реклама на адвокатски услуги беше обявена за противоконституционна.

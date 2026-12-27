@@ -1,228 +1,29 @@
+---
+layout: null
+---
+{%- comment -%}
+  Картата на сайта се генерира АВТОМАТИЧНО при всяко публикуване: всички страници и статии на двата езика,
+  с връзка към другата езикова версия. Не е нужно да се добавят адреси на ръка.
+  Страница се изключва с "sitemap: false" или "robots: noindex" в началото ѝ.
+{%- endcomment -%}
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <!-- ==================== ОСНОВНИ СТРАНИЦИ ==================== -->
-    <url>
-        <loc>https://nikolaevlaw.com/</loc>
-        <lastmod>2026-05-25</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>1.0</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/za-nas/za-nas.html</loc>
-        <lastmod>2026-05-25</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/privacy-policy.html</loc>
-        <lastmod>2026-05-25</lastmod>
-        <changefreq>yearly</changefreq>
-        <priority>0.3</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/kolektiv/advokat-nikolai-nikolaev.html</loc>
-        <lastmod>2026-05-25</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/kolektiv/advokat-iva-hairedinska.html</loc>
-        <lastmod>2026-05-25</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/calculator.html</loc>
-        <lastmod>2026-09-13</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <!-- Английска версия (начална) -->
-    <url>
-        <loc>https://nikolaevlaw.com/en/index-en.html</loc>
-        <lastmod>2026-05-25</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- ==================== УСЛУГИ ЗА ФИЗИЧЕСКИ ЛИЦА ==================== -->
-    <url>
-        <loc>https://nikolaevlaw.com/fizicheski-lica/trudovo-pravo.html</loc>
-        <lastmod>2026-05-25</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/fizicheski-lica/semeino-i-nasledstveno-pravo.html</loc>
-        <lastmod>2026-05-25</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/fizicheski-lica/veshtno-pravo-i-etazhna-sobstvenost.html</loc>
-        <lastmod>2026-05-25</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/fizicheski-lica/administrativno-pravo.html</loc>
-        <lastmod>2026-05-25</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/fizicheski-lica/nakazatelnopravna-zashtita.html</loc>
-        <lastmod>2026-05-25</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <!-- ==================== УСЛУГИ ЗА КОРПОРАТИВНИ КЛИЕНТИ ==================== -->
-    <url>
-        <loc>https://nikolaevlaw.com/korporativni-klienti/sabirane-na-vzemania.html</loc>
-        <lastmod>2026-05-25</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/korporativni-klienti/druzhestveno-i-korporativno-pravo.html</loc>
-        <lastmod>2026-05-25</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/korporativni-klienti/targovski-sdelki-i-dogovorno-pravo.html</loc>
-        <lastmod>2026-05-25</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/korporativni-klienti/trudovo-pravo-schetovodstvo-i-trz.html</loc>
-        <lastmod>2026-05-25</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/korporativni-klienti/nedvizhimi-imoti-i-veshtno-pravo.html</loc>
-        <lastmod>2026-05-25</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/korporativni-klienti/procesualno-predstavitelstvo.html</loc>
-        <lastmod>2026-05-25</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/korporativni-klienti/abonamentno-obsluzhvane.html</loc>
-        <lastmod>2026-05-25</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <!-- ==================== АРХИВ НОВИНИ ==================== -->
-    <url>
-        <loc>https://nikolaevlaw.com/novini/arhiv.html</loc>
-        <lastmod>2026-05-25</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- ==================== СТАТИИ (ПРАВНИ НОВИНИ И АНАЛИЗИ) ==================== -->
-    <!-- Административно право -->
-    <url>
-        <loc>https://nikolaevlaw.com/novini/administrativni-novini/obzalvane-revizionni-aktove.html</loc>
-        <lastmod>2025-11-20</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/novini/administrativni-novini/razreshenie-stroej.html</loc>
-        <lastmod>2026-01-28</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-
-    <!-- Гражданско право -->
-    <url>
-        <loc>https://nikolaevlaw.com/novini/grazdanski-novini/obezshtetenie-zaleden-trotoar.html</loc>
-        <lastmod>2026-12-27</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/novini/grazdanski-novini/skriti-tejesti-nedvijim-imot.html</loc>
-        <lastmod>2025-10-03</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/novini/grazdanski-novini/lichen-falit.html</loc>
-        <lastmod>2026-01-10</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/novini/grazdanski-novini/zashtita-izpalnitelno.html</loc>
-        <lastmod>2026-02-05</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-
-    <!-- Правни новини -->
-    <url>
-        <loc>https://nikolaevlaw.com/novini/pravni-novini/promeni-advokatura.html</loc>
-        <lastmod>2026-01-15</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-        <url>
-        <loc>https://nikolaevlaw.com/novini/pravni-novini/dopulnitelno-pensionno-osigurqvane.html</loc>
-        <lastmod>2026-08-26</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/novini/pravni-novini/sistema-bonus-malus.html</loc>
-        <lastmod>2026-08-28</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/novini/pravni-novini/sistema-bonus-malus-kazus.html</loc>
-        <lastmod>2026-09-07</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-
-    <!-- Търговско право -->
-    <url>
-        <loc>https://nikolaevlaw.com/novini/targovski-novini/elektronna-targovia.html</loc>
-        <lastmod>2025-09-15</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/novini/targovski-novini/praven-odit.html</loc>
-        <lastmod>2025-12-12</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://nikolaevlaw.com/novini/targovski-novini/prevalutirane.html</loc>
-        <lastmod>2026-02-17</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-
-    <!-- Статии (добавете всички линкове към статии тук) -->
-    <!-- Примерен шаблон:
-    <url>
-        <loc>https://nikolaevlaw.com/novini/...</loc>
-        <lastmod>2026-05-22</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- assign docs = site.html_pages | concat: site.posts | concat: site.posts_en -%}
+{%- for p in docs -%}
+{%- if p.sitemap == false or p.robots contains "noindex" or p.url contains "/img/" or p.title == nil -%}{%- continue -%}{%- endif -%}
+{%- assign loc = p.url | replace: "/index.html", "/" -%}
+  <url>
+    <loc>{{ site.url }}{{ loc }}</loc>
+    {%- if p.date %}
+    <lastmod>{{ p.last_modified | default: p.date | date: "%Y-%m-%d" }}</lastmod>
+    {%- elsif p.last_modified %}
+    <lastmod>{{ p.last_modified | date: "%Y-%m-%d" }}</lastmod>
+    {%- endif %}
+    {%- if p.alt_url %}
+    {%- assign alt = p.alt_url | replace: "/index.html", "/" %}
+    <xhtml:link rel="alternate" hreflang="{{ p.lang | default: 'bg' }}" href="{{ site.url }}{{ loc }}"/>
+    <xhtml:link rel="alternate" hreflang="{% if p.lang == 'en' %}bg{% else %}en{% endif %}" href="{{ site.url }}{{ alt }}"/>
+    {%- endif %}
+  </url>
+{%- endfor %}
 </urlset>

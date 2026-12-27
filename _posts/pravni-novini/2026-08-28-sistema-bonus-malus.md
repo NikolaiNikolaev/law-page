@@ -7,6 +7,7 @@ author: "адв. Ива Хайрединска"
 category: "Правни новини"
 category_link: "novini"
 permalink: /novini/pravni-novini/sistema-bonus-malus.html
+alt_url: /en/novini-en/pravni-novini-en/sistema-bonus-malus-en.html
 summary:
 - Няма единна държавна тарифа – всеки застраховател приема свои правила за отстъпки (бонус) и оскъпяване (малус).
 - Рискът се оценява по претенциите за последните 5 години, събирани в Гаранционния фонд.

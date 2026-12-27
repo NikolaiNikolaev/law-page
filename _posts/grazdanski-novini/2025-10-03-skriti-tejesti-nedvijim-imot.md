@@ -7,6 +7,7 @@ author: "адв. Николай Николаев"
 category: "Гражданско право"
 category_link: "grazhdanski"
 permalink: /novini/grazdanski-novini/skriti-tejesti-nedvijim-imot.html
+alt_url: /en/novini-en/grazdanski-novini-en/skriti-tejesti-nedvijim-imot-en.html
 seo_title: Скрити тежести при покупка на имот – какво да проверите
 summary:
 - Удостоверението за тежести показва имота само към конкретен момент, а не цялата му история.

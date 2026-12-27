@@ -7,6 +7,7 @@ author: "адв. Николай Николаев"
 category: "Гражданско право"
 category_link: "grazhdanski"
 permalink: /novini/grazdanski-novini/zashtita-izpalnitelno.html
+alt_url: /en/novini-en/grazdanski-novini-en/zashtita-izpalnitelno-en.html
 summary:
 - Срокът за възражение срещу заповед за изпълнение (по чл. 410 и чл. 417 ГПК) е 1 месец от получаването.
 - Ако възразите в срок срещу заповед по чл. 410 ГПК, кредиторът трябва да докаже вземането си с иск.

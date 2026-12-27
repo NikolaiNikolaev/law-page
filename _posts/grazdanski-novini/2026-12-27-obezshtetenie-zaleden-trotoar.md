@@ -7,6 +7,7 @@ author: "адв. Ива Хайрединска"
 category: "Гражданско право"
 category_link: "grazhdanski"
 permalink: /novini/grazdanski-novini/obezshtetenie-zaleden-trotoar.html
+alt_url: /en/novini-en/grazdanski-novini-en/obezshtetenie-zaleden-trotoar-en.html
 seo_title: Обезщетение при падане на заледен тротоар – какво да направите
 faq_inline: true
 author_card_inline: true

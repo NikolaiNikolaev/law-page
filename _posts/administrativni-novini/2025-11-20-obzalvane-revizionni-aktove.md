@@ -7,6 +7,7 @@ author: "адв. Николай Николаев"
 category: "Административно право"
 category_link: "administrativni"
 permalink: /novini/administrativni-novini/obzalvane-revizionni-aktove.html
+alt_url: /en/novini-en/administrativni-novini-en/obzalvane-revizionni-aktove-en.html
 summary:
 - Жалбата срещу ревизионния акт сама по себе си не спира изпълнението – НАП може да наложи запори още по време на обжалването.
 - Преди съда актът задължително се обжалва пред директора на дирекция „Обжалване и данъчно-осигурителна практика“ в 14-дневен срок от връчването.

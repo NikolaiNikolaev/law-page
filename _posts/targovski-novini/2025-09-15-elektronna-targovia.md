@@ -7,6 +7,7 @@ author: "адв. Николай Николаев"
 category: "Търговско право"
 category_link: "targovski"
 permalink: /novini/targovski-novini/elektronna-targovia.html
+alt_url: /en/novini-en/targovski-novini-en/elektronna-targovia-en.html
 summary:
 - Копираните от друг сайт Общи условия често съдържат незаконни клаузи и водят до глоби от КЗП и КЗЛД.
 - Правото на връщане в 14-дневен срок има изключения, но те трябва да са изрично описани.
