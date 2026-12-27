@@ -342,7 +342,7 @@ permalink: /en/kolektiv-en/advokat-iva-hairedinska-en.html
             if (cells.length < 4) return new Date(0); // Ако няма 4 колони, слагаме най-стара дата
             const dateText = cells[3].innerText.trim();
             // Формат: "24.04.2025 г." или "11-12.06.2020 г." (интервал - взимаме първата дата)
-            let cleanDate = dateText.replace('', '').trim();
+            let cleanDate = dateText.replace(' ', '').trim();
             // Ако има интервал (напр. "11-12.06.2020"), взимаме първата част
             if (cleanDate.includes('-')) {
                 cleanDate = cleanDate.split('-')[0];
