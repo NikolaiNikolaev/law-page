@@ -1,0 +1,41 @@
+{%- comment -%}
+  Общата горна част на <head> за всяка страница: заглавие, описание, основен адрес (canonical),
+  езикови версии (hreflang), данни за социалните мрежи и данни за Google (JSON-LD).
+  Стойностите идват от началото на страницата: title, description, lang, alt_url, share_image, og_type.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: "bg" -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign path = page.url | replace: "/index.html", "/" -%}
+{%- assign canonical = site.url | append: path -%}
+{%- assign share = include.image | default: page.share_image | default: t.share_image -%}
+{%- if share contains "://" -%}{%- assign share_abs = share -%}{%- else -%}{%- assign share_abs = site.url | append: share -%}{%- endif -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ include.doc_title | default: page.title }}</title>
+<meta name="description" content="{{ page.description | strip_newlines | escape }}">
+<meta name="author" content="{{ page.author | default: t.attorney }}">
+<link rel="canonical" href="{{ canonical }}">
+{%- if page.alt_url %}
+{%- assign alt_path = page.alt_url | replace: "/index.html", "/" -%}
+{%- assign alt_abs = site.url | append: alt_path %}
+<link rel="alternate" hreflang="{{ lang }}" href="{{ canonical }}">
+<link rel="alternate" hreflang="{% if lang == 'bg' %}en{% else %}bg{% endif %}" href="{{ alt_abs }}">
+<link rel="alternate" hreflang="x-default" href="{% if lang == 'bg' %}{{ canonical }}{% else %}{{ alt_abs }}{% endif %}">
+{%- endif %}
+<meta property="og:site_name" content="{{ t.brand }}">
+<meta property="og:locale" content="{{ t.locale }}">
+<meta property="og:type" content="{{ page.og_type | default: 'website' }}">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ page.description | strip_newlines | escape }}">
+<meta property="og:image" content="{{ share_abs }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page.title | escape }}">
+<meta name="twitter:description" content="{{ page.description | strip_newlines | escape }}">
+<meta name="twitter:image" content="{{ share_abs }}">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="/favicon.png">
+{% include schema-site.html %}

@@ -1,2 +1,11 @@
 baseurl: ""
 url: "https://nikolaevlaw.com"
+
+# Стойности по подразбиране за статиите
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      lang: "bg"
+      og_type: "article"

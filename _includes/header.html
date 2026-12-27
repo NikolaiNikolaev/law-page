@@ -1,93 +1,5 @@
-<script>
-  var gaMeasurementId = 'G-1Y5JNGGVZM'; 
-  function loadGoogleAnalytics() {
-      if (window.gaLoaded) return; 
-      window.gaLoaded = true;
-      var script = document.createElement('script');
-      script.async = true;
-      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaMeasurementId;
-      document.head.appendChild(script);
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', gaMeasurementId, { 'anonymize_ip': true });
-  }
-  if (localStorage.getItem('cookieConsent_NikolaevLaw_v1') === 'true') {
-      loadGoogleAnalytics();
-  }
-  document.addEventListener('DOMContentLoaded', function() {
-      var acceptBtn = document.getElementById('accept-cookies');
-      if (acceptBtn) {
-          acceptBtn.addEventListener('click', function() { loadGoogleAnalytics(); });
-      }
-  });
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LegalService",
-  "name": "Адвокатска кантора на Адвокат Николай Николаев",
-  "image": "https://nikolaevlaw.com/img/logo-mark-white.png",
-  "@id": "https://nikolaevlaw.com",
-  "url": "https://nikolaevlaw.com",
-  "telephone": "+359893440797",
-  "address": [{
-    "@type": "PostalAddress",
-    "streetAddress": "ул. Фредерик Жолио-Кюри №20, ж.к. Изгрев",
-    "addressLocality": "София",
-    "postalCode": "1113",
-    "addressCountry": "BG"
-  },{
-    "@type": "PostalAddress",
-    "streetAddress": "ж.к. Младост 3, бл. 333",
-    "addressLocality": "София",
-    "postalCode": "1712",
-    "addressCountry": "BG"
-  }],
-  "openingHoursSpecification": [{
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
-    "opens": "09:00",
-    "closes": "18:00"
-  }],
-  "areaServed": "BG",
-  "description": "Професионални правни услуги и процесуално представителство от адвокат Николай Николаев и адвокат Ива Хайрединска. Семейно, наказателно, трудово право, вещно право, корпоративно право, юридически лица, физически лица, събиране на вземания, административно право, патентно право и онлайн консултации."
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Адвокатска кантора на Адвокат Николай Николаев",
-  "url": "https://nikolaevlaw.com",
-  "logo": "https://nikolaevlaw.com/img/logo-mark-white.png"
-}
-</script>
-
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, maximum-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="supported-color-schemes" content="light">
-<meta name="author" content="Адвокат Николай Николаев">
-<meta property="og:site_name" content="Адвокатска кантора на Адвокат Николай Николаев">
-<meta property="og:image" content="https://nikolaevlaw.com/img/logo-mark-white.png">
-<meta property="og:url" content="https://nikolaevlaw.com">
-<meta property="og:description" content="Професионални правни услуги и процесуално представителство от Адвокат Николай Николаев.">
-
-<link rel="icon" href="/img/logo-mark-white.png" type="image/png">
-<link rel="shortcut icon" href="/img/logo-mark-white.png" type="image/png">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Lora:ital,wght@0,400..600;1,400..500&display=swap" rel="stylesheet">
-<link href="/css/bootstrap.css" rel="stylesheet" type="text/css">
-<link href="/css/style.css" rel="stylesheet" type="text/css">
-<link href="/css/font-awesome.css" rel="stylesheet" type="text/css">
-<link href="/css/responsive.css" rel="stylesheet" type="text/css">
-<link href="/css/animate.css" rel="stylesheet" type="text/css">
-
-</head>
-<body>
-
+{%- comment -%} Горната лента: прелоудър и основно меню. Текстовете идват от _data/i18n.yml според езика на страницата. {%- endcomment -%}
+{%- assign lang = page.lang | default: "bg" -%}{%- assign t = site.data.i18n[lang] -%}
   <!-- PAGE PRELOADER -->
 <div id="page-preloader">
     <div class="preloader-content">
@@ -104,7 +16,7 @@
                 <circle class="ring-bg" cx="80" cy="80" r="70"></circle>
                 <circle class="ring-active" cx="80" cy="80" r="70" id="progress-circle" stroke="url(#comet-gradient)"></circle>
             </svg>
-            <img src="/img/Logo-mark.png" alt="Адвокат Николай Николаев" class="preloader-logo">
+            <img src="/img/Logo-mark.png" alt="{{ t.attorney }}" class="preloader-logo">
         </div>
         <div class="preloader-percent" id="preloader-percent">0%</div>
     </div>
@@ -113,67 +25,67 @@
 <nav class="main-nav-outer" id="test">
     <div class="header-left-info">
         <div class="info-group">
-            <span class="info-label">Обадете се:</span>
-            <span class="info-value">0893/440-797</span> 
+            <span class="info-label">{{ t.call_label }}</span>
+            <a class="info-value" href="tel:+359893440797" style="color: #000; text-decoration: none;">0893/440-797</a>
         </div>
         <div class="info-group">
-            <span class="info-label">Пишете ни:</span>
-            <span class="info-value">kantora.nikolaev@gmail.com</span> 
+            <span class="info-label">{{ t.write_label }}</span>
+            <a class="info-value" href="mailto:kantora.nikolaev@gmail.com" style="color: #000; text-decoration: none;">kantora.nikolaev@gmail.com</a>
         </div>
     </div>
     
     <div class="container clearfix">
-        <a href="/index.html#header" class="logo-left">
-            <img src="/img/logo.png" alt="Адвокат Николай Николаев">
+        <a href="{{ t.url.index }}#header" class="logo-left">
+            <img src="{{ t.logo }}" alt="{{ t.logo_alt }}" width="1039" height="390">
         </a>
         
-        <ul class="main-nav">
+        <ul class="main-nav" id="main-menu">
             
             <li class="dropdown-custom">
-                <a href="/za-nas/za-nas.html">За нас <i class="fa fa-angle-down" style="margin-left: 4px; font-size: 14px;"></i></a>
+                <a href="{{ t.url.about }}">{{ t.nav.about }} <i class="fa fa-angle-down" style="margin-left: 4px; font-size: 14px;"></i></a>
                 <ul class="dropdown-menu-custom">
-                    <li class="mobile-only-link"><a href="/za-nas/za-nas.html">За нас (Общо)</a></li>
-                    <li><a href="/za-nas/za-nas.html#kak-rabotim">Как работим?</a></li>
-                    <li><a href="/za-nas/za-nas.html#online-konsultacia">Онлайн консултация</a></li>
-                    <li><a href="/privacy-policy.html">Политика за поверителност</a></li>
+                    <li class="mobile-only-link"><a href="{{ t.url.about }}">{{ t.nav.about_all }}</a></li>
+                    <li><a href="{{ t.url.about }}#kak-rabotim">{{ t.nav.how }}</a></li>
+                    <li><a href="{{ t.url.about }}#online-konsultacia">{{ t.nav.online }}</a></li>
+                    <li><a href="{{ t.url.privacy }}">{{ t.nav.privacy }}</a></li>
                 </ul>
             </li>
 
             <li class="dropdown-custom">
-                <a href="/index.html#service">Услуги <i class="fa fa-angle-down" style="margin-left: 4px; font-size: 14px;"></i></a>
+                <a href="{{ t.url.index }}#service">{{ t.nav.services }} <i class="fa fa-angle-down" style="margin-left: 4px; font-size: 14px;"></i></a>
                 <ul class="dropdown-menu-custom">
-                    <li class="mobile-only-link"><a href="/index.html#service">Всички услуги</a></li>
-                    <li><a href="/index.html#service">Корпоративни клиенти</a></li>
-                    <li><a href="/korporativni-klienti/abonamentno-obsluzhvane.html">Абонаментно обслужване</a></li>
-                    <li><a href="/index.html#fizicheski-lica">Физически лица</a></li>
-                    <li><a href="/za-nas/za-nas.html#online-konsultacia">Онлайн консултации</a></li>
+                    <li class="mobile-only-link"><a href="{{ t.url.index }}#service">{{ t.nav.services_all }}</a></li>
+                    <li><a href="{{ t.url.index }}#service">{{ t.nav.corporate }}</a></li>
+                    <li><a href="{{ t.url.subscription }}">{{ t.nav.subscription }}</a></li>
+                    <li><a href="{{ t.url.index }}#fizicheski-lica">{{ t.nav.individuals }}</a></li>
+                    <li><a href="{{ t.url.about }}#online-konsultacia">{{ t.nav.online_many }}</a></li>
                 </ul>
             </li>
 
-            <li><a href="/index.html#Portfolio">Новини</a></li>
-            <li><a href="/calculator.html">Калкулатор</a></li>
-            <li><a href="/index.html#client">Клиенти</a></li>
-            <li><a href="/index.html#team">Колектив</a></li>
-            <li><a href="/index.html#faq">ЧЗВ</a></li>
-            <li><a href="/index.html#contact">Контакти</a></li>
+            <li><a href="{{ t.url.index }}#Portfolio">{{ t.nav.news }}</a></li>
+            <li><a href="{{ t.url.calculator }}">{{ t.nav.calculator }}</a></li>
+            <li><a href="{{ t.url.index }}#client">{{ t.nav.clients }}</a></li>
+            <li><a href="{{ t.url.index }}#team">{{ t.nav.team }}</a></li>
+            <li><a href="{{ t.url.index }}#faq">{{ t.nav.faq }}</a></li>
+            <li><a href="{{ t.url.index }}#contact">{{ t.nav.contact }}</a></li>
             
             <li class="dropdown-custom lang-dropdown">
-                <a href="#" style="display: flex !important; align-items: center; padding: 10px 15px !important;">
-                    <img src="https://flagcdn.com/w20/bg.png" alt="BG" style="width: 20px; height: auto; margin-right: 8px; border-radius: 2px; box-shadow: 0 0 2px rgba(0,0,0,0.3);"> 
-                    BG 
+                <a href="#" role="button" aria-haspopup="true" style="display: flex !important; align-items: center; padding: 10px 15px !important;">
+                    <img src="{{ t.flag }}" alt="" width="20" height="10" style="width: 20px; height: auto; margin-right: 8px; border-radius: 2px; box-shadow: 0 0 2px rgba(0,0,0,0.3);"> 
+                    {{ t.code }} 
                     <i class="fa fa-angle-down" style="margin-left: 6px; font-size: 14px;"></i>
                 </a>
                 <ul class="dropdown-menu-custom" style="min-width: 140px; border-top: 3px solid #001F3F;">
                     <li>
-                        <a href="/en/index-en.html" style="display: flex !important; align-items: center; padding: 10px 15px !important;">
-                            <img src="https://flagcdn.com/w20/gb.png" alt="EN" style="width: 20px; height: auto; margin-right: 12px; border-radius: 2px; box-shadow: 0 0 2px rgba(0,0,0,0.3);"> 
-                            English
+                        <a href="{{ page.alt_url | default: t.other_home }}" hreflang="{{ t.other_lang_code | downcase }}" lang="{{ t.other_lang_code | downcase }}" style="display: flex !important; align-items: center; padding: 10px 15px !important;">
+                            <img src="{{ t.other_lang_flag }}" alt="" width="20" height="10" style="width: 20px; height: auto; margin-right: 12px; border-radius: 2px; box-shadow: 0 0 2px rgba(0,0,0,0.3);"> 
+                            {{ t.other_lang_name }}
                         </a>
                     </li>
                 </ul>
             </li>
         </ul>
         
-        <a class="res-nav_click" href="#"><i class="fa fa-bars"></i></a>
+        <a class="res-nav_click" href="#" role="button" aria-label="{{ t.menu_label }}" aria-controls="main-menu"><i class="fa fa-bars" aria-hidden="true"></i></a>
     </div>
 </nav>
