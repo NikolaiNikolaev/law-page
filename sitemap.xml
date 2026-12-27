@@ -31,6 +31,12 @@
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
+    <url>
+        <loc>https://nikolaevlaw.com/calculator.html</loc>
+        <lastmod>2026-09-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
     <!-- Английска версия (начална) -->
     <url>
         <loc>https://nikolaevlaw.com/en/index-en.html</loc>
