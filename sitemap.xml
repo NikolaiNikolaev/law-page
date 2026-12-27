@@ -171,6 +171,24 @@
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
+        <url>
+        <loc>https://nikolaevlaw.com/novini/pravni-novini/dopulnitelno-pensionno-osigurqvane.html</loc>
+        <lastmod>2026-08-26</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://nikolaevlaw.com/novini/pravni-novini/sistema-bonus-malus.html</loc>
+        <lastmod>2026-08-28</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://nikolaevlaw.com/novini/pravni-novini/sistema-bonus-malus-kazus.html</loc>
+        <lastmod>2026-09-07</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
 
     <!-- Търговско право -->
     <url>
