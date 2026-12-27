@@ -2,7 +2,7 @@
 layout: post
 title: "Обезщетение от общината при падане на заледен тротоар: какво да направите и колко присъждат съдилищата"
 description: "Счупен крак или ръка след падане на лед? Кога общината дължи обезщетение, какви доказателства трябват, колко присъжда съдът и какъв е срокът."
-image: "obezshtetenie-zaleden-trotoar.png"
+image: "obezshtetenie-zaleden-trotoar.jpg"
 author: "адв. Ива Хайрединска"
 category: "Гражданско право"
 category_link: "grazhdanski"
