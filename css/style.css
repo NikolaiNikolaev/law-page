@@ -342,7 +342,8 @@ p{
     font-size: 12px;
 }
 
-@media only screen and (max-width: 1350px) {
+/* Телефонът и имейлът вляво се показват само когато има място до логото (иначе се застъпваха с него при 1351–1599px) */
+@media only screen and (max-width: 1599px) {
     .header-left-info { display: none !important; }
 }
 
@@ -403,8 +404,8 @@ p{
 }
 
 
-/* --- НАСТРОЙКИ ЗА ГОЛЕМИ ЕКРАНИ (МЕНЮ) --- */
-@media only screen and (min-width: 768px) {
+/* --- НАСТРОЙКИ ЗА ГОЛЕМИ ЕКРАНИ (МЕНЮ) --- от 992px нагоре менюто е в един ред; под 992px е мобилното (бургер) --- */
+@media only screen and (min-width: 992px) {
     .main-nav-outer, #test {
         height: auto !important;
         min-height: 0px !important;
@@ -432,8 +433,8 @@ p{
     .res-nav_click { display: none !important; }
 }
 
-/* --- НАСТРОЙКИ ЗА МОБИЛНИ (МЕНЮ) --- */
-@media only screen and (max-width: 767px) {
+/* --- НАСТРОЙКИ ЗА МОБИЛНИ И ТАБЛЕТИ (МЕНЮ) --- */
+@media only screen and (max-width: 991px) {
     /* 1. Скриваме менюто по подразбиране */
     .main-nav {
         display: none;
@@ -512,8 +513,8 @@ p{
 .dropdown-menu-custom li:last-child a { border-bottom: none; }
 .dropdown-menu-custom li a:hover { background-color: #7cc576 !important; color: #fff !important; }
 
-/* Адаптация за Мобилни устройства */
-@media only screen and (max-width: 767px) {
+/* Адаптация за Мобилни устройства и таблети */
+@media only screen and (max-width: 991px) {
     .logo-left img { max-height: 65px; margin: 5px 0; }
     
     .dropdown-menu-custom {
@@ -1280,8 +1281,8 @@ section, .main-section, #Portfolio, #service, #team, #contact, .alabaster {
     display: none;
 }
 
-/* Показваме ги само на екрани по-малки от 768px (телефони/таблети) */
-@media only screen and (max-width: 767px) {
+/* Показваме ги на екрани по-малки от 992px (телефони/таблети) */
+@media only screen and (max-width: 991px) {
     .mobile-only-link {
         display: block;
     }
@@ -1452,13 +1453,17 @@ section, .main-section, #Portfolio, #service, #team, #contact, .alabaster {
     background: #f0f0f0;
 }
 
+.main-nav .lang-dropdown > a {
+    padding: 10px 15px !important;
+}
+
 .lang-dropdown .dropdown-menu-custom {
     left: auto !important;
     right: 0 !important; /* Отваря се подравнено вдясно, за да не излиза извън екрана */
 }
 
 /* Мобилна адаптация */
-@media only screen and (max-width: 767px) {
+@media only screen and (max-width: 991px) {
     .lang-dropdown {
         margin: 15px auto !important;
         width: max-content;
@@ -1607,4 +1612,34 @@ section, .main-section, #Portfolio, #service, #team, #contact, .alabaster {
     font-weight: 700;
     color: #001F3F;
     letter-spacing: 2px;
+}
+
+/* ============================================================
+   МЕНЮ НА КОМПЮТЪР — ВСИЧКО НА ЕДИН РЕД (добавено 12.2026)
+   Под 992px се използва мобилното меню (бургер) — както на телефон.
+   ============================================================ */
+@media only screen and (min-width: 992px) {
+    .main-nav-outer .main-nav {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        flex-shrink: 0;
+    }
+    .main-nav-outer .main-nav > li { flex: 0 0 auto; }
+    /* Логото може леко да се смали, ако някой браузър показва шрифта по-широк, вместо менюто да падне на втори ред */
+    .main-nav-outer .logo-left { flex: 0 1 auto; min-width: 0; margin-right: 10px; }
+    .main-nav-outer .main-nav > li > a { margin: 0 5px !important; }
+}
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+    .main-nav-outer .main-nav > li { margin: 0 !important; }
+    .main-nav-outer .main-nav > li > a { font-size: 12px !important; padding: 10px 6px !important; margin: 0 2px !important; }
+    .main-nav-outer .main-nav > li.lang-dropdown { margin-left: 6px !important; }
+    .main-nav-outer .main-nav > li.lang-dropdown > a { padding: 8px 10px !important; }
+}
+/* Таблети с голям екран (без мишка): подменютата се отварят с докосване */
+.main-nav .dropdown-custom.open > .dropdown-menu-custom { display: block; }
+/* В мобилното меню подменютата се отварят само с докосване/клик (не при минаване с мишката), както на телефон */
+@media only screen and (max-width: 991px) {
+    .main-nav .dropdown-custom:hover .dropdown-menu-custom { display: none; }
 }

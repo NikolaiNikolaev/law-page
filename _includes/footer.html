@@ -301,6 +301,10 @@
 </script>
 
 <script type="text/javascript">
+    // Мобилното меню (бургер) се ползва под 992px — същата граница като в CSS
+    window.isMobileNav = function() {
+        return window.matchMedia ? window.matchMedia('(max-width: 991px)').matches : $(window).width() < 992;
+    };
     $(document).ready(function(e) {
         new WOW({ animateClass: 'animated', offset: 100 }).init();
 
@@ -309,7 +313,7 @@
         });
                 // ФИНАЛНО РЕШЕНИЕ ЗА МОБИЛНО ПАДАЩО МЕНЮ
         $('.dropdown-custom > a').on('click touchstart', function(e) {
-            if ($(window).width() < 768) {
+            if (isMobileNav()) {
                 // Предотвратяваме стандартното поведение на линка,
                 // както и разпространението на събитието, което предизвикваше конфликт.
                 e.preventDefault();
@@ -332,11 +336,37 @@
         });
         $(document).click(function(event) { 
             if(!$(event.target).closest('.main-nav').length && !$(event.target).closest('.res-nav_click').length) {
-                if($('.main-nav').is(":visible") && $(window).width() < 768) { $('.main-nav').slideUp(); }
+                if($('.main-nav').is(":visible") && isMobileNav()) { $('.main-nav').slideUp(); }
             }        
+            // таблет без мишка: затваряме отвореното подменю при докосване извън менюто
+            if(!$(event.target).closest('.dropdown-custom').length) { $('.dropdown-custom.open').removeClass('open'); }
+        });
+        // Таблет с голям екран (без мишка, от 992px нагоре): първото докосване отваря подменюто, второто — следва връзката
+        $('.dropdown-custom > a').on('click', function(e) {
+            if (isMobileNav() || !(window.matchMedia && window.matchMedia('(hover: none)').matches)) { return; }
+            var $li = $(this).parent();
+            if (!$li.hasClass('open')) {
+                e.preventDefault();
+                $('.dropdown-custom.open').not($li).removeClass('open');
+                $li.addClass('open');
+            } else if ($(this).attr('href') === '#') {
+                e.preventDefault();
+                $li.removeClass('open');
+            }
+        });
+        // При завъртане/преоразмеряване от телефонен към компютърен изглед изчистваме отворените мобилни подменюта
+        var navWasMobile = isMobileNav();
+        $(window).on('resize', function() {
+            var nowMobile = isMobileNav();
+            if (nowMobile !== navWasMobile) {
+                $('.dropdown-menu-custom').css('display', '');
+                $('.dropdown-custom.open').removeClass('open');
+                if (!nowMobile) { $('.main-nav').css('display', ''); }
+                navWasMobile = nowMobile;
+            }
         });
         $('.main-nav li a').not('.dropdown-custom > a').click(function(){
-            if($(window).width() < 768) { $('.main-nav').slideUp(); }
+            if(isMobileNav()) { $('.main-nav').slideUp(); }
         });
 
         var btnTop = $('#back-to-top');
@@ -511,10 +541,11 @@
         $(window).on('load', function(){
         // Плавно скролиране
         $('.main-nav li a[href^="#"], .servicelink[href^="#"]').bind('click',function(event){
-            if ($(window).width() < 768 && $(this).parent().hasClass('dropdown-custom')) { return; }
-            var $anchor = $(this);
-            $('html, body').stop().animate({ scrollTop: $($anchor.attr('href')).offset().top - 120 }, 1500,'easeInOutExpo');
-            if ($(window).width() < 768 ) { $('.main-nav').slideUp(); }
+            if (isMobileNav() && $(this).parent().hasClass('dropdown-custom')) { return; }
+            var $anchor = $(this), href = $anchor.attr('href'), $target = (href && href.length > 1) ? $(href) : $();
+            if (!$target.length) { event.preventDefault(); return; } // напр. бутонът за език (href="#") — без скачане най-горе
+            $('html, body').stop().animate({ scrollTop: $target.offset().top - 120 }, 1500,'easeInOutExpo');
+            if (isMobileNav()) { $('.main-nav').slideUp(); }
             event.preventDefault();
         });
 
