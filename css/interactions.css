@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Движения и подобрения за телефон (декември 2026)
+   Всичко тук е допълнение към style.css – нищо от него не се променя.
+   При „Намали движенията“ в устройството анимациите се изключват.
+   ========================================================================== */
+
+/* ---------- 1. Броячи ---------- */
+.count-up { font-variant-numeric: tabular-nums; }
+
+/* ---------- 2. Леко повдигане на картите (само с мишка) ---------- */
+@media (hover: hover) and (pointer: fine) {
+    /* Услугите на началната страница: бяла „карта“ се появява отдолу, без да мести съдържанието */
+    .service-list { position: relative; z-index: 0; transition: transform 0.25s ease; }
+    .service-list::before {
+        content: ""; position: absolute; top: -14px; right: -16px; bottom: -14px; left: -16px;
+        border-radius: 8px; background: #fff; box-shadow: 0 10px 28px rgba(0, 31, 63, 0.10);
+        opacity: 0; transition: opacity 0.25s ease; z-index: -1;
+    }
+    .service-list:hover { transform: translateY(-4px); }
+    .service-list:hover::before { opacity: 1; }
+
+    /* Карти в страниците на услугите (тези с отделен ефект при посочване) */
+    .article-body > div[onmouseover] { transition: transform 0.25s ease, box-shadow 0.3s ease !important; }
+    .article-body > div[onmouseover]:hover { transform: translateY(-3px); }
+
+    /* Свързани статии под всяка статия */
+    .related-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .related-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0, 31, 63, 0.12) !important; }
+
+    /* Карето с калкулатора за ГПР */
+    .gpr-cta { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .gpr-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(0, 31, 63, 0.25); }
+}
+
+/* ---------- 3. Стъпки, които се появяват една след друга ---------- */
+.steps-armed > li { opacity: 0; transform: translateX(-14px); transition: opacity 0.35s ease, transform 0.35s ease; }
+.steps-armed.steps-in > li { opacity: 1; transform: none; }
+.steps-armed.steps-in > li:nth-child(2) { transition-delay: 0.1s; }
+.steps-armed.steps-in > li:nth-child(3) { transition-delay: 0.2s; }
+.steps-armed.steps-in > li:nth-child(4) { transition-delay: 0.3s; }
+.steps-armed.steps-in > li:nth-child(5) { transition-delay: 0.4s; }
+
+@media (min-width: 992px) {
+    /* Линия, която свързва кръговете в „Как работим?“ */
+    .steps-row { position: relative; }
+    .steps-row::before {
+        content: ""; display: block; position: absolute; top: 40px; left: 16.66%; right: 16.66%; height: 2px;
+        background: linear-gradient(90deg, #001F3F, #7cc576);
+        transform: scaleX(0); transform-origin: left center; transition: transform 0.9s ease 0.15s; z-index: 0;
+    }
+    .steps-row.steps-in::before { transform: scaleX(1); }
+    .steps-row > div { position: relative; z-index: 1; }
+}
+
+/* ---------- 4. Линия за напредъка при четене (статии) ---------- */
+.reading-progress { position: absolute; left: 0; right: 0; bottom: -2px; height: 4px; pointer-events: none; z-index: 5; }
+.reading-progress .rp-bar {
+    height: 100%; width: 0; border-radius: 0 3px 3px 0;
+    background: linear-gradient(90deg, #a5dba0 0%, #7cc576 45%, #2e7d32 80%, #001F3F 100%);
+    background-size: 100vw 100%; background-repeat: no-repeat;
+    box-shadow: 0 0 8px rgba(124, 197, 118, 0.55);
+}
+.reading-progress .rp-bird { position: absolute; top: -14px; left: 16px; width: 32px; height: 32px; margin-left: -16px; }
+.reading-progress .rp-bird svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 60%; }
+.reading-progress .rp-owl { opacity: 0; }
+.reading-progress .rp-wing { transform-origin: 15px 15px; }
+.reading-progress.rp-flap .rp-wing { animation: rp-flap 0.22s ease-in-out infinite alternate; }
+@keyframes rp-flap { from { transform: rotate(0deg); } to { transform: rotate(-38deg); } }
+.reading-progress.rp-flap .rp-sparrow { animation: rp-bob 0.44s ease-in-out infinite; }
+@keyframes rp-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -2px; } }
+.reading-progress .rp-eyes { transform-origin: 16px 14px; }
+.reading-progress.rp-done .rp-eyes { animation: rp-blink 3.2s ease-in-out 0.4s infinite; }
+@keyframes rp-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+.reading-progress .rp-spark { opacity: 0; transform-origin: 16px 16px; }
+.reading-progress.rp-done .rp-spark { animation: rp-spark 0.9s ease-out 1 forwards; }
+@keyframes rp-spark { 0% { opacity: 0; transform: scale(0.4); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5); } }
+@media (max-width: 767px) {
+    .reading-progress .rp-bird { width: 28px; height: 28px; margin-left: -14px; top: -12px; }
+}
+
+/* ---------- 5. Телефон ---------- */
+@media (max-width: 767px) {
+    /* Двустранното подравняване остава. За да няма дупки между думите:
+       думите се пренасят по сричките (вижте js/interactions.js),
+       а описанията на услугите заемат цялата ширина под иконата. */
+    #main-content p, #main-content li {
+        -webkit-hyphens: auto; hyphens: auto;
+        hyphenate-limit-chars: 7 3 3;
+        text-justify: inter-word;
+    }
+    #service .service-list-col2, #fizicheski-lica .service-list-col2 { overflow: visible !important; }
+    #service .service-list-col2 h3, #fizicheski-lica .service-list-col2 h3 { min-height: 38px; display: flex; align-items: center; margin-bottom: 0 !important; }
+
+    /* По-кратки описания на 12-те услуги: 3 реда и „Вижте повече“ */
+    #service .service-list-col2 p, #fizicheski-lica .service-list-col2 p {
+        display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+    }
+    #service .service-list-col2 > a::after, #fizicheski-lica .service-list-col2 > a::after {
+        display: inline-block; margin-top: 6px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.4px; color: #2e7d32;
+    }
+    html[lang="bg"] #service .service-list-col2 > a::after, html[lang="bg"] #fizicheski-lica .service-list-col2 > a::after { content: "Вижте повече \203A"; }
+    html[lang="en"] #service .service-list-col2 > a::after, html[lang="en"] #fizicheski-lica .service-list-col2 > a::after { content: "Learn more \203A"; }
+}
+
+/* ---------- Намалени движения ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .service-list, .service-list::before, .related-card, .gpr-cta, .article-body > div[onmouseover] { transition: none !important; }
+    .service-list:hover, .related-card:hover, .gpr-cta:hover, .article-body > div[onmouseover]:hover { transform: none !important; }
+    .steps-armed > li { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .steps-row::before { transform: scaleX(1) !important; transition: none !important; }
+    .reading-progress .rp-wing, .reading-progress .rp-sparrow, .reading-progress .rp-eyes, .reading-progress .rp-spark { animation: none !important; }
+}
