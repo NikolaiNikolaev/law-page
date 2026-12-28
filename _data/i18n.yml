@@ -67,6 +67,7 @@ bg:
     locale: "bg-BG"
   post_banner: "Правни новини и анализи"
   share_unsupported: "Вашето устройство не поддържа системно меню за споделяне. Моля, копирайте линка."
+  legal_note: "Информацията на тази страница има общ, информационен характер и не представлява правна консултация или правен съвет. Тя не отчита особеностите на конкретния случай и не може да замести индивидуалната консултация с адвокат. „Адвокат Николай Николаев | Адвокатска кантора“ не носи отговорност за действия или бездействия, предприети единствено въз основа на публикуваната информация."
 
 en:
   code: "EN"
@@ -134,3 +135,4 @@ en:
     locale: "en-GB"
   post_banner: "Legal News and Analysis"
   share_unsupported: "Your device does not support the system share menu. Please copy the link."
+  legal_note: "The information on this page is general and for information only. It does not constitute legal advice or a legal consultation, does not take into account the specifics of any individual case and cannot replace an individual consultation with a lawyer. “Attorney Nikolay Nikolaev | Law Office” accepts no liability for any action or omission taken solely on the basis of the published information."

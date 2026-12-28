@@ -1,0 +1,332 @@
+---
+title: 'APR Calculator: Check Your Fast Loan | Attorney Nikolay Nikolaev'
+description: Calculate the real annual percentage rate of charge (APR) on a fast loan and compare it with the statutory cap and the APR in the contract. An indicative calculation.
+lang: en
+faq:
+- q: What is the annual percentage rate of charge (APR)?
+  a: The APR shows the total cost of the loan for one year as a percentage of the amount received. It must include all costs you pay in connection with the loan – interest, fees, commissions and charges, including for a guarantor or for additional services without which the loan is not granted.
+- q: What is the statutory APR cap?
+  a: The Bulgarian Consumer Credit Act does not allow an APR higher than five times the statutory interest rate on late payments. The statutory interest rate is set twice a year – as at 1 January and 1 July. Until the end of 2025 it was the base interest rate of the Bulgarian National Bank plus 10 points, and from 2026 it is the ECB rate on main refinancing operations plus 8 points.
+- q: What should I do if the calculated APR is higher?
+  a: Do not sign agreements or acknowledge the debt before the contract has been reviewed. If the APR in the contract is stated incorrectly or exceeds the cap, the contract or individual terms may be invalid. This can only be assessed after reviewing the whole contract and the specific circumstances.
+- q: Why is the result only indicative?
+  a: The calculator assumes equal intervals between payments and relies entirely on the data you enter. The actual payment dates, additional agreements, early repayment and other circumstances may change the result. The calculation is not legal advice.
+alt_url: /kalkulator-gpr.html
+permalink: /en/kalkulator-gpr-en.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+{% include head-meta.html %}
+    <style>
+  .gpr-card{ background:#fff; padding:30px; border-radius:6px; border:1px solid #eee; box-shadow:0 4px 20px rgba(0,0,0,0.04); margin-bottom:25px; }
+  .gpr-card h2{ font-family:'Montserrat', sans-serif; font-size:17px; font-weight:700; text-transform:uppercase; color:#001F3F; margin:0 0 20px 0; }
+  .gpr-grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0 18px; }
+  .gpr-field{ margin-bottom:18px; }
+  .gpr-field label{ display:block; font-family:'Montserrat', sans-serif; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.4px; color:#001F3F; margin-bottom:7px; }
+  .gpr-field input, .gpr-field select{ width:100%; padding:11px 12px; border:1px solid #ccc; border-radius:4px; font-family:'Open Sans', sans-serif; font-size:16px; background:#fff; color:#222; }
+  .gpr-field input:focus, .gpr-field select:focus{ outline:none; border-color:#7cc576; box-shadow:0 0 0 3px rgba(124,197,118,0.2); }
+  .gpr-hint{ font-family:'Open Sans', sans-serif; font-size:12.5px; color:#777; margin-top:6px; line-height:1.5; }
+  .gpr-modes{ display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+  .gpr-mode{ flex:1 1 160px; font-family:'Montserrat', sans-serif; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.4px; padding:12px 14px; border:2px solid #001F3F; background:#fff; color:#001F3F; border-radius:4px; cursor:pointer; transition:all 0.2s; }
+  .gpr-mode[aria-pressed="true"], .gpr-mode:hover{ background:#001F3F; color:#fff; }
+  .gpr-sample{ font-family:'Open Sans', sans-serif; font-size:12px; color:#8a6d00; background:#fff8e1; border:1px solid #f3e1a6; border-radius:4px; padding:7px 10px; margin-bottom:20px; }
+  .gpr-big{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
+  .gpr-big .lbl{ font-family:'Montserrat', sans-serif; font-size:13px; font-weight:700; text-transform:uppercase; color:#555; }
+  .gpr-big .val{ font-family:'Montserrat', sans-serif; font-size:42px; font-weight:800; color:#001F3F; line-height:1.1; }
+  .gpr-meter{ position:relative; height:14px; background:#eef1f4; border-radius:7px; margin:18px 0 34px 0; }
+  .gpr-meter .fill{ position:absolute; left:0; top:0; bottom:0; width:0; border-radius:7px; background:linear-gradient(90deg,#7cc576,#2e7d32); transition:width 0.6s ease, background 0.3s; }
+  .gpr-meter.over .fill{ background:linear-gradient(90deg,#f0a35e,#cc0000); }
+  .gpr-meter .cap{ position:absolute; top:-6px; bottom:-6px; width:2px; background:#001F3F; }
+  .gpr-meter .cap span{ position:absolute; top:22px; left:50%; transform:translateX(-50%); white-space:nowrap; font-family:'Open Sans', sans-serif; font-size:11.5px; color:#001F3F; font-weight:600; }
+  .gpr-lines .line{ display:flex; justify-content:space-between; gap:12px; font-family:'Open Sans', sans-serif; font-size:14px; color:#444; padding:7px 0; border-bottom:1px solid #f1f1f1; }
+  .gpr-lines .line b{ color:#001F3F; white-space:nowrap; }
+  .gpr-verdict{ margin-top:20px; padding:16px 18px; border-radius:4px; font-family:'Open Sans', sans-serif; font-size:14.5px; line-height:1.7; border-left:4px solid #7cc576; background:#f4f8f4; color:#2f3b2f; }
+  .gpr-verdict.red{ border-left-color:#cc0000; background:#fdf2f2; color:#5c1a1a; }
+  .gpr-verdict.orange{ border-left-color:#d58512; background:#fdf7ec; color:#5a3d0c; }
+  .gpr-verdict p{ margin:0 0 8px 0; } .gpr-verdict p:last-child{ margin-bottom:0; }
+  .gpr-warning{ margin-top:22px; padding:18px 20px; border:2px solid #001F3F; border-radius:6px; background:#f7f8fa; font-family:'Open Sans', sans-serif; font-size:13.5px; line-height:1.75; color:#333; text-align:justify; }
+  .gpr-warning strong{ color:#001F3F; }
+  .gpr-actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
+  .gpr-actions a{ flex:1 1 220px; text-align:center; padding:13px 14px; border-radius:4px; font-family:'Montserrat', sans-serif; font-size:12px; font-weight:700; text-transform:uppercase; text-decoration:none; border:2px solid #7cc576; background:#7cc576; color:#fff; transition:all 0.3s; }
+  .gpr-actions a.alt{ background:#fff; color:#001F3F; border-color:#001F3F; }
+  .gpr-actions a:hover{ background:#001F3F; border-color:#001F3F; color:#fff; }
+  table.gpr-table{ width:100%; border-collapse:collapse; font-family:'Open Sans', sans-serif; font-size:13.5px; }
+  table.gpr-table th, table.gpr-table td{ padding:9px 8px; border-bottom:1px solid #eee; text-align:left; }
+  table.gpr-table th{ font-family:'Montserrat', sans-serif; text-transform:uppercase; font-size:11px; color:#001F3F; }
+  table.gpr-table td.num, table.gpr-table th.num{ text-align:right; white-space:nowrap; }
+  .gpr-text p{ font-family:'Open Sans', sans-serif; font-size:15px; line-height:1.8; color:#444; text-align:justify; }
+  [hidden]{ display:none !important; }
+  @media (max-width:600px){
+    .gpr-grid{ grid-template-columns:minmax(0,1fr); }
+    .gpr-card{ padding:22px 18px; }
+    .gpr-big .val{ font-size:36px; }
+  }
+</style>
+{% include head-assets.html %}
+</head>
+<body>
+
+{% include header.html %}
+<main id="main-content">
+
+    <header class="header" style="padding: 160px 0 110px 0; background: linear-gradient(180deg, #001F3F 0%, #013058 100%); position: relative; margin-bottom: 50px;">
+        <div class="container">
+            <div class="animated fadeInDown delay-02s">
+                <h1 style="font-family: 'Montserrat',sans-serif; font-size: 40px; color: #fff; margin: 0 0 14px 0; text-transform: uppercase; text-align: center; letter-spacing: -1px;">
+                    Check your fast loan
+                </h1>
+                <p style="font-family: 'Open Sans', sans-serif; font-size: 15px; color: #cfd8e0; max-width: 700px; margin: 0 auto; text-align: center; line-height: 1.7;">
+                    An indicative calculator of the annual percentage rate of charge (APR). Enter the amount you received and the payments you make to see what the loan really costs you.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <section class="main-section" style="padding-top: 0; padding-bottom: 80px; min-height: 60vh; background-color: #ffffff;">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-lg-8 col-md-8" style="padding-right: 30px;">
+
+                    <div style="font-family: 'Open Sans', sans-serif; font-size: 12px; margin-bottom: 25px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+                        <a href="/en/index-en.html#header" style="color: #001F3F; text-decoration: none; font-weight: 600;"><i class="fa fa-home"></i> Home</a> <span style="margin: 0 8px; color: #ccc;">&raquo;</span> <a href="/en/fizicheski-lica-en/zashtita-ot-kreditori-i-kolektori-en.html" style="color: #001F3F; text-decoration: none; font-weight: 600;">Protection from creditors and debt collectors</a> <span style="margin: 0 8px; color: #ccc;">&raquo;</span> <span style="color: #2e7d32; font-weight: 700;">APR calculator</span>
+                    </div>
+
+                    <form class="gpr-card" id="gpr-form" novalidate onsubmit="return false;">
+                        <h2>Loan details</h2>
+                        <div class="gpr-sample" id="gpr-sample">Sample data has been filled in – replace it with your own.</div>
+
+                        <div class="gpr-field">
+                            <label for="gpr-amount">Amount you actually received</label>
+                            <input type="number" id="gpr-amount" inputmode="decimal" min="0" step="0.01" value="1000">
+                            <div class="gpr-hint">The amount transferred to your account or received in cash (in euro or in leva – the same currency throughout).</div>
+                        </div>
+
+                        <div class="gpr-modes" role="group" aria-label="Repayment method">
+                            <button type="button" class="gpr-mode" id="gpr-mode-inst" aria-pressed="true">In instalments</button>
+                            <button type="button" class="gpr-mode" id="gpr-mode-once" aria-pressed="false">In one payment</button>
+                        </div>
+
+                        <div id="gpr-inst-box">
+                            <div class="gpr-grid">
+                                <div class="gpr-field">
+                                    <label for="gpr-n">Number of instalments</label>
+                                    <input type="number" id="gpr-n" inputmode="numeric" min="1" max="600" step="1" value="6">
+                                </div>
+                                <div class="gpr-field">
+                                    <label for="gpr-freq">Instalments are paid</label>
+                                    <select id="gpr-freq">
+                                        <option value="w">Every week</option>
+                                        <option value="2w">Every 2 weeks</option>
+                                        <option value="m" selected>Every month</option>
+                                    </select>
+                                </div>
+                                <div class="gpr-field">
+                                    <label for="gpr-inst">Amount of one instalment</label>
+                                    <input type="number" id="gpr-inst" inputmode="decimal" min="0" step="0.01" value="187.20">
+                                </div>
+                                <div class="gpr-field">
+                                    <label for="gpr-extra">Separate fee with each instalment</label>
+                                    <input type="number" id="gpr-extra" inputmode="decimal" min="0" step="0.01" value="25">
+                                    <div class="gpr-hint">For example for a guarantor, a “surety” or additional services. If it is included in the instalment, leave 0.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="gpr-once-box" hidden>
+                            <div class="gpr-grid">
+                                <div class="gpr-field">
+                                    <label for="gpr-total">Amount to repay</label>
+                                    <input type="number" id="gpr-total" inputmode="decimal" min="0" step="0.01" value="1150">
+                                </div>
+                                <div class="gpr-field">
+                                    <label for="gpr-days">After how many days</label>
+                                    <input type="number" id="gpr-days" inputmode="numeric" min="1" max="3650" step="1" value="30">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gpr-grid">
+                            <div class="gpr-field">
+                                <label for="gpr-upfront">Fees paid when the loan was granted</label>
+                                <input type="number" id="gpr-upfront" inputmode="decimal" min="0" step="0.01" value="0">
+                                <div class="gpr-hint">For example an “express processing” fee, if it was deducted or paid separately.</div>
+                            </div>
+                            <div class="gpr-field">
+                                <label for="gpr-stated">APR stated in the contract (%)</label>
+                                <input type="number" id="gpr-stated" inputmode="decimal" min="0" step="0.01" value="49.78">
+                                <div class="gpr-hint">Optional.</div>
+                            </div>
+                        </div>
+
+                        <div class="gpr-field">
+                            <label for="gpr-period">When the contract was signed</label>
+                            <select id="gpr-period">
+                                <option value="10.40" selected>01.07.2026 – 31.12.2026</option>
+                                <option value="10.15">01.01.2026 – 30.06.2026</option>
+                                <option value="11.91">01.07.2025 – 31.12.2025</option>
+                                <option value="12.95">01.01.2025 – 30.06.2025</option>
+                                <option value="13.63">01.07.2024 – 31.12.2024</option>
+                                <option value="13.79">01.01.2024 – 30.06.2024</option>
+                                <option value="13.12">01.07.2023 – 31.12.2023</option>
+                                <option value="11.42">01.01.2023 – 30.06.2023</option>
+                                <option value="10.00">01.07.2016 – 31.12.2022</option>
+                                <option value="other">Another period – I will enter the statutory interest rate</option>
+                            </select>
+                        </div>
+                        <div class="gpr-field" id="gpr-legal-box" hidden>
+                            <label for="gpr-legal">Statutory interest rate at the contract date (%)</label>
+                            <input type="number" id="gpr-legal" inputmode="decimal" min="0" step="0.01" value="10.00">
+                        </div>
+                    </form>
+
+                    <div class="gpr-card" id="gpr-result" aria-live="polite">
+                        <h2>Result</h2>
+                        <div class="gpr-big"><span class="lbl">Calculated APR</span><span class="val" id="gpr-out">–</span></div>
+                        <div class="gpr-meter" id="gpr-meter"><div class="fill" id="gpr-fill"></div><div class="cap" id="gpr-cap"><span id="gpr-cap-label"></span></div></div>
+                        <div class="gpr-lines">
+                            <div class="line"><span>Amount received</span><b id="gpr-o-amount">–</b></div>
+                            <div class="line"><span>Total you pay</span><b id="gpr-o-paid">–</b></div>
+                            <div class="line"><span>Cost of the loan</span><b id="gpr-o-cost">–</b></div>
+                            <div class="line"><span>Statutory APR cap</span><b id="gpr-o-cap">–</b></div>
+                            <div class="line" id="gpr-o-stated-line" hidden><span>APR in the contract</span><b id="gpr-o-stated">–</b></div>
+                        </div>
+                        <div class="gpr-verdict" id="gpr-verdict"></div>
+
+                        <div class="gpr-warning" role="note"><p style="margin: 0;">
+                            <strong>Important:</strong> The result is <strong>indicative</strong>. It is based solely on the data you entered and on a simplified model with equal intervals between payments. The calculation <strong>does not constitute legal advice, a legal consultation or an expert opinion</strong> and cannot replace a review of the contract by a lawyer. “Attorney Nikolay Nikolaev | Law Office” accepts no liability for the accuracy of the data entered, for decisions taken on the basis of the calculation or for their consequences. The data you enter is neither sent nor stored – the calculation runs only on your device.
+                        </p></div>
+
+                        <div class="gpr-actions">
+                            <a href="#zapazi-chas" role="button" class="open-booking-modal">Book a consultation</a> <a href="/en/fizicheski-lica-en/zashtita-ot-kreditori-i-kolektori-en.html" class="alt">Protection from creditors</a>
+                        </div>
+                    </div>
+
+                    <div class="gpr-card gpr-text">
+                        <h2>How it is calculated</h2>
+                        <p>The APR is the rate at which the present value of all your payments on the loan equals the amount you received. The calculator solves this equation using the method in Annex 1 to the Bulgarian Consumer Credit Act, assuming that a year has 52 weeks or 12 equal months. Fees paid when the loan was granted reduce the amount actually received, and separate fees with each instalment are added to every payment.</p>
+                        <p>The cap is five times the statutory interest rate at the date the contract was signed. The statutory interest rate is set as at 1 January and 1 July each year:</p>
+                        <table class="gpr-table">
+                            <thead><tr><th>Contract signed</th><th class="num">Statutory interest</th><th class="num">APR cap</th></tr></thead>
+                            <tbody>
+                                <tr><td>01.07.2026 – 31.12.2026</td><td class="num">10,40 %</td><td class="num">52,00 %</td></tr>
+                                <tr><td>01.01.2026 – 30.06.2026</td><td class="num">10,15 %</td><td class="num">50,75 %</td></tr>
+                                <tr><td>01.07.2025 – 31.12.2025</td><td class="num">11,91 %</td><td class="num">59,55 %</td></tr>
+                                <tr><td>01.01.2025 – 30.06.2025</td><td class="num">12,95 %</td><td class="num">64,75 %</td></tr>
+                                <tr><td>01.07.2024 – 31.12.2024</td><td class="num">13,63 %</td><td class="num">68,15 %</td></tr>
+                                <tr><td>01.01.2024 – 30.06.2024</td><td class="num">13,79 %</td><td class="num">68,95 %</td></tr>
+                                <tr><td>01.07.2023 – 31.12.2023</td><td class="num">13,12 %</td><td class="num">65,60 %</td></tr>
+                                <tr><td>01.01.2023 – 30.06.2023</td><td class="num">11,42 %</td><td class="num">57,10 %</td></tr>
+                                <tr><td>01.07.2016 – 31.12.2022</td><td class="num">10,00 %</td><td class="num">50,00 %</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="gpr-hint" style="margin-top:12px;">Until 31.12.2025 the statutory interest rate is the base interest rate of the Bulgarian National Bank plus 10 points, and from 01.01.2026 it is the ECB rate on main refinancing operations plus 8 points.</p>
+                    </div>
+
+                    {% include page-faq.html %}
+
+                </div>
+
+                {% include sidebar-en.html %}
+
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        var T = {
+            over: 'The calculated APR is higher than the statutory cap for the period. The terms that cause the excess may be void, and in some cases the whole contract may be invalid.',
+            hidden: 'The calculated APR is higher than the one stated in the contract. The stated APR may not include all costs – one of the most common defects for which courts find the contract invalid.',
+            ok: 'Based on the data entered, the calculated APR does not exceed the statutory cap. Defects may, however, exist in other terms – for example penalties, fees for additional services or conditions for accelerating the loan.',
+            none: 'The total of the payments does not exceed the amount received, so there is no positive APR.',
+            invalid: 'Enter the amount received and at least one payment to see the result.',
+            next: 'Send us the contract for review before taking any action.',
+            cap: 'cap',
+            huge: 'over 10,000%'
+        };
+        var $ = function (id) { return document.getElementById(id); };
+        var mode = 'inst';
+        function num(id) { var v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) ? v : 0; }
+        function money(v) { return v.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+        function pct(v) { return v > 10000 ? T.huge : v.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' %'; }
+
+        function flows() {
+            var out = [], i, n, step, per;
+            if (mode === 'inst') {
+                n = Math.min(600, Math.max(0, Math.round(num('gpr-n'))));
+                step = { w: 1 / 52, '2w': 2 / 52, m: 1 / 12 }[$('gpr-freq').value];
+                per = num('gpr-inst') + num('gpr-extra');
+                for (i = 1; i <= n; i++) out.push([per, i * step]);
+            } else {
+                out.push([num('gpr-total'), Math.max(1, num('gpr-days')) / 365]);
+            }
+            return out;
+        }
+        function solve(c0, fl) {
+            function f(x) { var s = 0; for (var i = 0; i < fl.length; i++) s += fl[i][0] * Math.pow(1 + x, -fl[i][1]); return s - c0; }
+            var lo = -0.9999, hi = 1;
+            if (f(0) <= 0) return 0;
+            while (f(hi) > 0 && hi < 1e9) hi *= 2;
+            for (var k = 0; k < 200; k++) { var mid = (lo + hi) / 2; if (f(mid) > 0) lo = mid; else hi = mid; }
+            return (lo + hi) / 2 * 100;
+        }
+        function calc() {
+            var amount = num('gpr-amount'), up = num('gpr-upfront'), fl = flows();
+            var paid = up, i;
+            for (i = 0; i < fl.length; i++) paid += fl[i][0];
+            var c0 = amount - up, v = $('gpr-verdict');
+            var legal = $('gpr-period').value === 'other' ? num('gpr-legal') : parseFloat($('gpr-period').value);
+            var cap = legal * 5, stated = num('gpr-stated');
+            if (amount <= 0 || c0 <= 0 || !fl.length || paid <= 0) {
+                $('gpr-out').textContent = '–'; v.className = 'gpr-verdict'; v.textContent = T.invalid; return;
+            }
+            var g = solve(c0, fl);
+            $('gpr-out').textContent = pct(g);
+            $('gpr-o-amount').textContent = money(amount);
+            $('gpr-o-paid').textContent = money(paid);
+            $('gpr-o-cost').textContent = money(paid - amount) + ' (' + pct((paid - amount) / amount * 100) + ')';
+            $('gpr-o-cap').textContent = pct(cap);
+            $('gpr-o-stated-line').hidden = !(stated > 0);
+            $('gpr-o-stated').textContent = pct(stated);
+            var max = Math.max(cap * 1.6, g * 1.05, 1);
+            $('gpr-fill').style.width = Math.min(100, g / max * 100) + '%';
+            $('gpr-cap').style.left = (cap / max * 100) + '%';
+            $('gpr-cap-label').textContent = T.cap + ' ' + pct(cap);
+            $('gpr-meter').classList.toggle('over', g > cap);
+            var msgs = [], cls = 'gpr-verdict';
+            if (g <= 0) { msgs.push(T.none); }
+            else {
+                if (g > cap + 0.005) { msgs.push(T.over); cls += ' red'; }
+                if (stated > 0 && g > stated + 0.5) { msgs.push(T.hidden); if (cls === 'gpr-verdict') cls += ' orange'; }
+                if (msgs.length) msgs.push(T.next); else msgs.push(T.ok);
+            }
+            v.className = cls;
+            v.innerHTML = '';
+            msgs.forEach(function (m) { var p = document.createElement('p'); p.textContent = m; v.appendChild(p); });
+        }
+        function setMode(m) {
+            mode = m;
+            $('gpr-mode-inst').setAttribute('aria-pressed', m === 'inst');
+            $('gpr-mode-once').setAttribute('aria-pressed', m === 'once');
+            $('gpr-inst-box').hidden = m !== 'inst';
+            $('gpr-once-box').hidden = m !== 'once';
+            calc();
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+            $('gpr-mode-inst').addEventListener('click', function () { setMode('inst'); });
+            $('gpr-mode-once').addEventListener('click', function () { setMode('once'); });
+            $('gpr-period').addEventListener('change', function () { $('gpr-legal-box').hidden = this.value !== 'other'; });
+            var touched = false;
+            $('gpr-form').addEventListener('input', function () { if (!touched) { touched = true; $('gpr-sample').hidden = true; } calc(); });
+            $('gpr-form').addEventListener('change', calc);
+            calc();
+        });
+    })();
+    </script>
+
+    </main>
+{% include footer-en.html %}
+</body>
+</html>
