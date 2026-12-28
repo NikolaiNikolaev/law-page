@@ -2,11 +2,22 @@
 layout: post
 title: "Обезщетение от общината при падане на заледен тротоар: какво да направите и колко присъждат съдилищата"
 description: "Счупен крак или ръка след падане на лед? Кога общината дължи обезщетение, какви доказателства трябват, колко присъжда съдът и какъв е срокът."
-image: "obezshtetenie-zaleden-trotoar.png"
+image: "obezshtetenie-zaleden-trotoar.jpg"
 author: "адв. Ива Хайрединска"
 category: "Гражданско право"
 category_link: "grazhdanski"
 permalink: /novini/grazdanski-novini/obezshtetenie-zaleden-trotoar.html
+alt_url: /en/novini-en/grazdanski-novini-en/obezshtetenie-zaleden-trotoar-en.html
+seo_title: Обезщетение при падане на заледен тротоар – какво да направите
+faq_inline: true
+author_card_inline: true
+faq:
+- q: Мога ли да съдя общината, ако нямам свидетели?
+  a: Да, но доказването е по-трудно. Тогава най-важни стават снимките, записите от камери и медицинските документи от същия ден, в които е отбелязано къде и как сте паднали.
+- q: Трябва ли първо да подам жалба до общината?
+  a: Не, искът може да се предяви направо в съда. Писмената покана до общината е по желание и може да доведе до споразумение без дело.
+- q: Ще намалят ли обезщетението, ако съм бил с неподходящи обувки?
+  a: Възможно е. Съдът преценява дали сте вървели внимателно и дали обувките ви са били подходящи за сезона. Ако приеме, че сте допринесли за падането, може да намали сумата.
 ---
 
 <p><strong>Накратко:</strong> ако сте паднали на заледен или непочистен тротоар и сте си счупили крак или ръка, по
@@ -21,7 +32,7 @@ permalink: /novini/grazdanski-novini/obezshtetenie-zaleden-trotoar.html
 <p>Малцина обаче знаят, че в много от тези случаи имат право на обезщетение и че шансът им да го получат зависи до
   голяма степен от това какво ще направят в първите минути и часове след инцидента.</p>
 
-### Паднахте на лед: какво да направите веднага
+## Паднахте на лед: какво да направите веднага
 
 <p>Първото, което трябва да направите, е да позвъните на тел. 112 или да помолите някой минувач да го направи. Опишете
   възможно най-подробно инцидента и мястото, на което се е случил. В случай че имате съмнение за счупване, изкълчване,
@@ -35,7 +46,7 @@ permalink: /novini/grazdanski-novini/obezshtetenie-zaleden-trotoar.html
   <strong>съдебномедицинско удостоверение</strong> от съдебен лекар (т.нар. „медицинско“), в което се описват
   уврежданията и как може да са получени.</p>
 
-### Съберете доказателства за мястото на инцидента
+## Съберете доказателства за мястото на инцидента
 
 <p>Отговорността за вредите се доказва в съда, а там тежестта да докажете какво се е случило, е ваша. Затова, ако
   състоянието ви позволява (или с помощта на придружител), направете следното:</p>
@@ -60,7 +71,7 @@ permalink: /novini/grazdanski-novini/obezshtetenie-zaleden-trotoar.html
 <p>В случай че се наложи да излезете в болничен, направете копие и го пазете. Той също е важно доказателство в
   съда.</p>
 
-### Кой отговаря при падане на заледен тротоар?
+## Кой отговаря при падане на заледен тротоар?
 
 <p>Отговорен е собственикът или стопанинът на съоръжението, което не е поддържано в безопасно състояние. Искът срещу
   общината обикновено е по чл. 49 във връзка с чл. 45 ЗЗД. Най-честите случаи са:</p>
@@ -82,7 +93,7 @@ permalink: /novini/grazdanski-novini/obezshtetenie-zaleden-trotoar.html
       собствената къща сумата е намалена наполовина, от 30 000 на 15 000 лв.</li>
 </ul>
 
-### Кой е длъжен да почиства снега пред блока?
+## Кой е длъжен да почиства снега пред блока?
 
 <p>В София собствениците, ползвателите и управителите на сгради са длъжни да почистват от сняг и лед тротоара пред тях
   (чл. 67 от Наредбата за управление на отпадъците и поддържане и опазване на чистотата на територията на Столична
@@ -96,7 +107,7 @@ permalink: /novini/grazdanski-novini/obezshtetenie-zaleden-trotoar.html
   снегопочистването. Тя дължи обезщетение и когато сте паднали на пътното платно, защото тротоарът е бил непроходим:
   заледен, непочистен или зает от паркирани коли (Решение № 124 по гр. д. № 3057/2018 г., IV г. о.).</p>
 
-### Какво обезщетение можете да претендирате
+## Какво обезщетение можете да претендирате
 
 <p>Обезщетението обхваща два вида вреди:</p>
 
@@ -115,7 +126,7 @@ permalink: /novini/grazdanski-novini/obezshtetenie-zaleden-trotoar.html
   за инцидента — например сте имали задължение да почистите конкретния участък или сте вървели по пътното платно,
   въпреки че тротоарът е бил разчистен (съпричиняване по чл. 51, ал. 2 ЗЗД).</p>
 
-### Колко е обезщетението за счупен крак или ръка?
+## Колко е обезщетението за счупен крак или ръка?
 
 <p>Няма фиксирана тарифа. Съдът определя сумата според конкретния случай. За ориентир, ето какво са присъждали
   съдилищата за болки и страдания след падане на лед:</p>
@@ -133,7 +144,7 @@ permalink: /novini/grazdanski-novini/obezshtetenie-zaleden-trotoar.html
 
 <p>Отделно от тези суми се присъждат и доказаните разходи за лечение.</p>
 
-### Дело срещу общината: срок, съд и такси
+## Дело срещу общината: срок, съд и такси
 
 <p><strong>Срок:</strong> вземанията за непозволено увреждане се погасяват с <strong>5-годишна давност</strong>, която
   тече от откриването на извършителя, на практика най-често от деня на падането (чл. 110 и чл. 114, ал. 3 ЗЗД).
@@ -146,7 +157,7 @@ permalink: /novini/grazdanski-novini/obezshtetenie-zaleden-trotoar.html
   тази сума — от окръжния съд. Държавната такса е 4% от търсената сума, но не по-малко от 25,56 евро. Разноските се
   присъждат според уважената част от иска.</p>
 
-### Трудова злополука: ако сте паднали на път за работа или от работа
+## Трудова злополука: ако сте паднали на път за работа или от работа
 
 <p>Злополука, настъпила по обичайния път от дома до работното място и обратно, може да се квалифицира като
   <strong>трудова злополука</strong> (чл. 55, ал. 2 КСО). Уведомете работодателя си незабавно. Той трябва да декларира
@@ -155,59 +166,59 @@ permalink: /novini/grazdanski-novini/obezshtetenie-zaleden-trotoar.html
   лишава от правото да търсите обезщетение и от виновната институция. Работодателят също отговаря за вредите ви, дори да
   няма вина (чл. 200 КТ), но за едни и същи вреди не можете да получите обезщетение два пъти.</p>
 
-### Обезщетение от застраховка
+## Обезщетение от застраховка
 
 <p>Проверете дали имате застраховка „Злополука“, например към банкова карта, кредит или служебен пакет. Вижте какво
   покрива и в какъв срок трябва да уведомите застрахователя.</p>
 
-### Подайте сигнал, дори да не търсите обезщетение
+## Подайте сигнал, дори да не търсите обезщетение
 
 <p>Дори да решите да не водите дело, подайте сигнал за опасното място до общината (в София — през платформата за
   сигнали на Столична община или до съответния район), до АПИ за републиканските пътища или до съответното дружество за
   шахтите. Така помагате следващият минувач да не пострада, а освен това сигналът остава доказателство, че институцията
   е била уведомена за опасността. Запазете входящия номер на сигнала.</p>
 
-### Често задавани въпроси
+## Често задавани въпроси
 
 <div id="faq">
-    <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+    <div class="panel-group" id="accordion">
         <div class="panel panel-default">
-            <div class="panel-heading" role="tab" id="headingOne">
+            <div class="panel-heading" id="headingOne">
                 <h4 class="panel-title">
                     <a role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
                         Мога ли да съдя общината, ако нямам свидетели?
                     </a>
                 </h4>
             </div>
-            <div id="collapseOne" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="headingOne">
+            <div id="collapseOne" class="panel-collapse collapse in" aria-labelledby="headingOne">
                 <div class="panel-body">
                     Да, но доказването е по-трудно. Тогава най-важни стават снимките, записите от камери и медицинските документи от същия ден, в които е отбелязано къде и как сте паднали.
                 </div>
             </div>
         </div>
         <div class="panel panel-default">
-            <div class="panel-heading" role="tab" id="headingTwo">
+            <div class="panel-heading" id="headingTwo">
                 <h4 class="panel-title">
                     <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
                         Трябва ли първо да подам жалба до общината?
                     </a>
                 </h4>
             </div>
-            <div id="collapseTwo" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingTwo">
+            <div id="collapseTwo" class="panel-collapse collapse" aria-labelledby="headingTwo">
                 <div class="panel-body">
                     Не, искът може да се предяви направо в съда. Писмената покана до общината е по желание и може да доведе до споразумение без дело.
                 </div>
             </div>
         </div>
         <div class="panel panel-default">
-            <div class="panel-heading" role="tab" id="headingThree">
+            <div class="panel-heading" id="headingThree">
                 <h4 class="panel-title">
                     <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
                         Ще намалят ли обезщетението, ако съм бил с неподходящи обувки?
                     </a>
                 </h4>
             </div>
-            <div id="collapseThree" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
+            <div id="collapseThree" class="panel-collapse collapse" aria-labelledby="headingThree">
                 <div class="panel-body">
                     Възможно е. Съдът преценява дали сте вървели внимателно и дали обувките ви са били подходящи за сезона. Ако приеме, че сте допринесли за падането, може да намали сумата.
                 </div>
@@ -224,7 +235,7 @@ permalink: /novini/grazdanski-novini/obezshtetenie-zaleden-trotoar.html
     <img src="/img/advokat-iva-hairedinska.jpg" alt="Адвокат Ива Хайрединска" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.1); flex-shrink: 0;">
     <div style="flex: 1;">
         <h4 style="font-size: 17px; color: #001F3F; margin: 0 0 5px 0;">Адв. Ива Хайрединска</h4>
-        <span style="display: block; font-size: 13px; color: #7cc576; margin-bottom: 8px;">Старши адвокат</span>
+        <span style="display: block; font-size: 13px; color: #2e7d32; margin-bottom: 8px; font-weight: 600;">Старши адвокат</span>
         <p style="font-family: 'Open Sans', sans-serif; font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 12px; text-indent: 0; text-align: left;">Специализира в наказателното, семейното, административното право и вещни спорове.</p>
         <a href="/kolektiv/advokat-iva-hairedinska.html" style="display: inline-block; padding: 8px 20px; background: #001F3F; color: #fff; text-decoration: none; border-radius: 4px; font-weight: 600; font-family: 'Montserrat', sans-serif; font-size: 12px; text-transform: uppercase; transition: all 0.3s;" onmouseover="this.style.background='#7cc576'" onmouseout="this.style.background='#001F3F'">Към профила</a>
     </div>

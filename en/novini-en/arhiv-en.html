@@ -1,0 +1,123 @@
+---
+title: Legal Articles and News | Attorney Nikolay Nikolaev
+description: 'Archive of legal articles and news from the firm''s attorneys: civil, commercial, administrative and criminal law, case law and changes in legislation.'
+lang: en
+share_image: /img/arhiv.jpg
+alt_url: /novini/arhiv.html
+permalink: /en/novini-en/arhiv-en.html
+---
+{%- assign en_posts = site.posts_en | sort: "date" | reverse -%}
+<!doctype html>
+<html lang="en">
+<head>
+{% include head-meta.html %}
+{% include head-assets.html %}
+</head>
+<body>
+
+{% include header.html %}
+<main id="main-content">
+
+    <header class="header" style="padding: 180px 0 150px 0; background: url(/img/arhiv.jpg) center center / cover no-repeat !important; position: relative; margin-bottom: 50px;">
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.1); z-index: 0;"></div>
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="animated fadeInDown delay-02s">
+                <h1 style="font-family: 'Montserrat',sans-serif; font-size: 42px; color: #fff; margin: 0; text-transform: uppercase; text-align: center; letter-spacing: -1px;">
+                    Archive: Legal news and articles
+                </h1>
+            </div> 
+        </div>
+    </header>
+
+    <section class="main-section" style="padding-top: 0; padding-bottom: 80px; min-height: 60vh; background-color: #ffffff;" id="Portfolio">
+        <div class="container">
+
+            <div style="font-family: 'Open Sans', sans-serif; font-size: 12px; text-align: center; margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 15px;">
+                <a href="/en/index-en.html#header" style="color: #001F3F; text-decoration: none; font-weight: 600;"><i class="fa fa-home"></i> Home</a> <span style="margin: 0 8px; color: #ccc;">&raquo;</span> <a href="/en/index-en.html#Portfolio" style="color: #001F3F; text-decoration: none; font-weight: 600;">Legal news and articles</a> <span style="margin: 0 8px; color: #ccc;">&raquo;</span> <span style="color: #2e7d32; font-weight: 700;">Archive</span>
+            </div>
+            
+            <div class="archive-filters wow fadeIn delay-02s">
+                <div class="filter-group" data-filter-group="category">
+                    <span class="filter-label"><i class="fa fa-tags"></i> Category:</span> <a href="#" data-filter="*" class="is-checked">All</a> <a href="#" data-filter=".targovski">Commercial</a> <a href="#" data-filter=".grazhdanski">Civil</a> <a href="#" data-filter=".administrativni">Administrative</a> <a href="#" data-filter=".nakazatelno">Criminal</a> <a href="#" data-filter=".novini">News</a>
+                </div>
+                
+                <div class="filter-divider"></div>
+
+                <div class="filter-group" data-filter-group="year">
+                    <span class="filter-label"><i class="fa fa-calendar"></i> Year:</span> <a href="#" data-filter="*" class="is-checked">All years</a> {% assign years = "" %} {% for post in en_posts %} {% assign post_year = post.date | date: "%Y" %} {% unless years contains post_year %} <a href="#" data-filter=".y{{ post_year }}">{{ post_year }}</a> {% assign years = years | append: post_year | append: "," %} {% endunless %} {% endfor %}
+                </div>
+            </div>
+
+            <div class="portfolioContainer wow fadeInUp delay-04s">
+                {% for post in en_posts %}
+                <div class="Portfolio-box {{ post.category_link }} y{{ post.date | date: '%Y' }}">
+                    <div class="news-card">
+                        
+<a href="{{ post.url }}" class="news-img-link"><img src="/img/{{ post.image }}" alt="{{ post.title }}"></a>
+                        
+                        <div class="news-content">
+                            <div class="news-category-wrap">
+                                <span class="news-category-label">{{ post.category }}</span>
+                                <span>{{ post.date | date: "%d.%m.%Y" }}</span>
+                            </div>
+                            <h3 class="news-title"><a href="{{ post.url }}">{{ post.title }}</a></h3>
+                            <p class="news-excerpt">{{ post.description }}</p>
+                            <a href="{{ post.url }}" class="news-read-more">Read the article &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+        </div>
+    </section>
+
+    </main>
+{% include footer-en.html %}
+
+    <script type="text/javascript">
+    $(window).on('load', function(){
+        var $container = $('.portfolioContainer');
+        var filters = {};
+        
+        $container.isotope({
+            itemSelector: '.Portfolio-box',
+            layoutMode: 'fitRows'
+        });
+        
+        var hash = window.location.hash;
+        if(hash) {
+            var filterClass = hash.replace('#', '.');
+            $('.archive-filters .filter-group[data-filter-group="category"] a').removeClass('is-checked');
+            var $filterButton = $('.archive-filters a[data-filter="' + filterClass + '"]');
+            $filterButton.addClass('is-checked');
+            filters['category'] = filterClass;
+            setTimeout(function() { $container.isotope({ filter: filterClass }); }, 100);
+        }
+
+        $('.archive-filters').on('click', 'a', function(e) {
+            e.preventDefault();
+            var $this = $(this);
+            var $group = $this.parents('.filter-group');
+            var filterGroup = $group.attr('data-filter-group');
+            var filterValue = $this.attr('data-filter');
+            
+            if (filterValue === '*') { filters[filterGroup] = ''; } 
+            else { filters[filterGroup] = filterValue; }
+            
+            var combinedFilter = '';
+            for (var prop in filters) { combinedFilter += filters[prop]; }
+            if (combinedFilter === '') { combinedFilter = '*'; }
+            
+            $container.isotope({ filter: combinedFilter });
+            
+            $group.find('.is-checked').removeClass('is-checked');
+            $this.addClass('is-checked');
+        });
+        
+        $(window).resize(function() { $container.isotope('reLayout'); });
+    });
+    </script>
+
+</body>
+</html>

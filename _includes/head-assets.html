@@ -1,0 +1,34 @@
+{%- comment -%} Общите стилове, шрифтове и Google Analytics (зарежда се само след съгласие с бисквитките). {%- endcomment -%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Lora:ital,wght@0,400..600;1,400..500&display=swap" rel="stylesheet">
+<link href="/css/bootstrap.css" rel="stylesheet" type="text/css">
+<link href="/css/style.css" rel="stylesheet" type="text/css">
+<link href="/css/font-awesome.css" rel="stylesheet" type="text/css">
+<link href="/css/responsive.css" rel="stylesheet" type="text/css">
+<link href="/css/animate.css" rel="stylesheet" type="text/css">
+<script>
+  var gaMeasurementId = 'G-1Y5JNGGVZM'; 
+  function loadGoogleAnalytics() {
+      if (window.gaLoaded) return; 
+      window.gaLoaded = true;
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaMeasurementId;
+      document.head.appendChild(script);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', gaMeasurementId, { 'anonymize_ip': true });
+  }
+  try {
+      var gaConsent = localStorage.getItem('cookieConsent_NikolaevLaw_v1'), gaDate = parseInt(localStorage.getItem('cookieDate_NikolaevLaw_v1') || '0', 10);
+      if (gaConsent === 'true' && gaDate && (new Date().getTime() - gaDate) < 5 * 24 * 60 * 60 * 1000) { loadGoogleAnalytics(); }
+  } catch (err) {}
+  document.addEventListener('DOMContentLoaded', function() {
+      var acceptBtn = document.getElementById('accept-cookies');
+      if (acceptBtn) {
+          acceptBtn.addEventListener('click', function() { loadGoogleAnalytics(); });
+      }
+  });
+</script>

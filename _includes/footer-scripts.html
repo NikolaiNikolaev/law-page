@@ -1,0 +1,384 @@
+{%- comment -%} Общите скриптове на сайта (меню, форми, бисквитки, прелоудър). Текстовете за потребителя идват от _data/i18n.yml (js:) според езика. {%- endcomment -%}
+{%- assign lang = page.lang | default: "bg" -%}{%- assign t = site.data.i18n[lang] -%}
+<script type="text/javascript" src="/js/jquery-3.7.1.min.js"></script>
+<script type="text/javascript" src="/js/jquery-migrate-3.5.2.min.js"></script>
+<script type="text/javascript" src="/js/bootstrap-3.4.1.min.js"></script>
+<script type="text/javascript" src="/js/jquery.easing.1.3.js?v={{ site.time | date: '%s' }}"></script>
+<script type="text/javascript" src="/js/jquery.isotope.js?v={{ site.time | date: '%s' }}"></script>
+<script type="text/javascript" src="/js/wow.js?v={{ site.time | date: '%s' }}"></script>
+
+<script type="text/javascript">
+    // Стрелките на ЧЗВ следват отворения/затворения отговор
+    $(document).on('show.bs.collapse hide.bs.collapse', '.panel-collapse', function (e) {
+        if (e.target !== this) return;
+        $('a[href="#' + this.id + '"]').attr('aria-expanded', e.type === 'show' ? 'true' : 'false');
+    });
+    // Отметките във формите работят и с клавиатура (Space/Enter)
+    $(document).on('keydown', '.custom-checkbox', function (e) {
+        if (e.key === ' ' || e.key === 'Enter' || e.keyCode === 32 || e.keyCode === 13) { e.preventDefault(); this.click(); }
+    });
+    $(document).on('click', '.custom-checkbox', function () {
+        this.setAttribute('aria-checked', this.classList.contains('checked') ? 'true' : 'false');
+    });
+    // Кликът върху текста до отметката също я слага/маха (без връзката към Политиката)
+    $(document).on('click', '#marketingLabel, #privacyLabel', function (e) {
+        if ($(e.target).closest('a').length) return;
+        var box = document.getElementById(this.id.replace('Label', 'Checkbox'));
+        if (box) box.click();
+    });
+    $('#marketingLabel, #privacyLabel').css('cursor', 'pointer');
+    // Viber: номерът е записан обърнат и връзката се сглобява чак при клик — така ботовете, които събират номера, не я разпознават
+    $(document).on('click', '.viber-link', function (e) {
+        e.preventDefault();
+        var n = String($(this).data('v')).split('').reverse().join('');
+        window.location.href = 'viber://chat?number=%2B' + n;
+    });
+    // „Х“ на банера за бисквитки работи и с клавиатура
+    $(document).on('keydown', '#close-cookie-banner', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $(this).trigger('click'); }
+    });
+</script>
+
+<script type="text/javascript">
+    // Мобилното меню (бургер) се ползва под 992px — същата граница като в CSS
+    window.isMobileNav = function() {
+        return window.matchMedia ? window.matchMedia('(max-width: 991px)').matches : $(window).width() < 992;
+    };
+    $(document).ready(function(e) {
+        new WOW({ animateClass: 'animated', offset: 100 }).init();
+
+        $('.res-nav_click').click(function(e){
+            e.preventDefault(); e.stopPropagation(); $('.main-nav').slideToggle();
+        });
+                // ФИНАЛНО РЕШЕНИЕ ЗА МОБИЛНО ПАДАЩО МЕНЮ
+        $('.dropdown-custom > a').on('click touchstart', function(e) {
+            if (isMobileNav()) {
+                // Предотвратяваме стандартното поведение на линка,
+                // както и разпространението на събитието, което предизвикваше конфликт.
+                e.preventDefault();
+                e.stopPropagation();
+
+                var $submenu = $(this).siblings('.dropdown-menu-custom');
+                
+                // Ако подменюто вече е видимо, просто го затваряме
+                if ($submenu.is(':visible')) {
+                    $submenu.slideUp(200);
+                    return;
+                }
+                
+                // Затваряме всички други отворени подменюта
+                $('.dropdown-menu-custom').not($submenu).slideUp(200);
+                
+                // Отваряме текущото подменю
+                $submenu.slideDown(300);
+            }
+        });
+        $(document).click(function(event) { 
+            if(!$(event.target).closest('.main-nav').length && !$(event.target).closest('.res-nav_click').length) {
+                if($('.main-nav').is(":visible") && isMobileNav()) { $('.main-nav').slideUp(); }
+            }        
+            // таблет без мишка: затваряме отвореното подменю при докосване извън менюто
+            if(!$(event.target).closest('.dropdown-custom').length) { $('.dropdown-custom.open').removeClass('open'); }
+        });
+        // Таблет с голям екран (без мишка, от 992px нагоре): първото докосване отваря подменюто, второто — следва връзката
+        $('.dropdown-custom > a').on('click', function(e) {
+            if (isMobileNav() || !(window.matchMedia && window.matchMedia('(hover: none)').matches)) { return; }
+            var $li = $(this).parent();
+            if (!$li.hasClass('open')) {
+                e.preventDefault();
+                $('.dropdown-custom.open').not($li).removeClass('open');
+                $li.addClass('open');
+            } else if ($(this).attr('href') === '#') {
+                e.preventDefault();
+                $li.removeClass('open');
+            }
+        });
+        // При завъртане/преоразмеряване от телефонен към компютърен изглед изчистваме отворените мобилни подменюта
+        var navWasMobile = isMobileNav();
+        $(window).on('resize', function() {
+            var nowMobile = isMobileNav();
+            if (nowMobile !== navWasMobile) {
+                $('.dropdown-menu-custom').css('display', '');
+                $('.dropdown-custom.open').removeClass('open');
+                if (!nowMobile) { $('.main-nav').css('display', ''); }
+                navWasMobile = nowMobile;
+            }
+        });
+        $('.main-nav li a').not('.dropdown-custom > a').click(function(){
+            if(isMobileNav()) { $('.main-nav').slideUp(); }
+        });
+
+        var btnTop = $('#back-to-top');
+        $(window).scroll(function() {
+            if ($(window).scrollTop() > 300) { btnTop.addClass('show'); } 
+            else { btnTop.removeClass('show'); }
+        });
+        btnTop.on('click', function(e) {
+            e.preventDefault(); $('html, body').animate({scrollTop:0}, '500'); 
+        });
+
+        var callBtnCircle = $('#call-btn-circle');
+        var callPopup = $('#call-popup');
+        callBtnCircle.on('click', function(e) {
+            e.preventDefault(); e.stopPropagation(); callPopup.toggleClass('active');
+        });
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('#call-widget').length) { callPopup.removeClass('active'); }
+        });
+
+        $(document).on('click', '.open-booking-modal', function(e) {
+            e.preventDefault(); $('#bookingModal').modal('show');
+        });
+
+        // ВАЛИДАЦИЯ ПРИ НАПУСКАНЕ НА ПОЛЕ (BLUR)
+        $('#bookingForm, .contactForm').on('blur', 'input, select, textarea', function() {
+            var $field = $(this);
+            var name = $field.attr('name');
+            var val = $.trim($field.val());
+            var $valMsg = $field.closest('.form-group').find('.validation-msg');
+            if ($valMsg.length === 0) $valMsg = $field.siblings('.validation-msg');
+
+            var isRequired = $field.prop('required');
+            var isValid = true;
+
+            if (isRequired && val === '') {
+                isValid = false;
+                $valMsg.text({{ t.js.required | jsonify }}).show();
+            } else if (name === 'name' && val.length > 0 && val.length < 5) {
+                isValid = false;
+                $valMsg.text({{ t.js.min5 | jsonify }}).show();
+            } else if (name === 'message' && val.length > 0 && val.length < 10) {
+                isValid = false;
+                $valMsg.text({{ t.js.min10 | jsonify }}).show();
+            } else if ((name === 'phone' || name === 'phone_number') && val.length > 0) {
+                var phoneRegex = /^[\d\s\+\-\/]{8,}$/;
+                if (!phoneRegex.test(val)) {
+                    isValid = false;
+                    $valMsg.text({{ t.js.phone | jsonify }}).show();
+                }
+            } else if (name === 'email' && val.length > 0) {
+                var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(val)) {
+                    isValid = false;
+                    $valMsg.text({{ t.js.email | jsonify }}).show();
+                }
+            }
+
+            if (!isValid && (val !== '' || isRequired)) {
+                $field.css('border-color', 'red');
+            } else {
+                $field.css('border-color', '#ddd');
+                $valMsg.hide();
+            }
+        });
+        
+        // ЗАБРАНА ЗА ВЪВЕЖДАНЕ НА БУКВИ В ТЕЛЕФОНА
+        $('#bookingForm input[name="phone"], .contactForm input[name="phone_number"]').on('input', function() {
+            var val = $(this).val();
+            var sanitized = val.replace(/[^\d\s\+\-\/]/g, '');
+            if (val !== sanitized) {
+                $(this).val(sanitized);
+            }
+        });
+
+        // СКРИПТ ЗА ИЗПРАЩАНЕ НА ФОРМИТЕ БЕЗ ДА БЛОКИРА
+        $('#bookingForm, .contactForm').on('submit', function(e) {
+            e.preventDefault();
+            var $form = $(this);
+            var $btn = $form.find('button[type="submit"]');
+            var originalText = $btn.text();
+            
+            // Тест на всички полета
+            $form.find('input, select, textarea').trigger('blur');
+            
+            var hasErrors = false;
+            $form.find('input, select, textarea').each(function() {
+                if ($(this).css('border-color') === 'rgb(255, 0, 0)' || $(this).css('border-color') === 'red') {
+                    hasErrors = true;
+                }
+            });
+
+            // Съгласие с Политиката за поверителност — проверява се отметката на ТАЗИ форма
+            // (по-рано се проверяваше тази от контактната форма и заявката за час от началната страница не се изпращаше)
+            var privacyCheckbox = $form.find('input[name="privacy_consent"]')[0];
+            if (privacyCheckbox && !privacyCheckbox.checked) {
+                hasErrors = true;
+                $form.find('#privacyValidationMsg').show();
+            }
+            // Отметнатите полета (вкл. съгласието за новини) се изпращат автоматично заедно с формата
+
+            // Ако има грешки, спира изпращането, но бутонът остава активен!
+            if (hasErrors) return false;
+
+            $btn.text({{ t.js.sending | jsonify }}).prop('disabled', true).css('opacity', '0.7');
+            // Скритите полета за време (досега оставаха празни)
+            var sentAt = new Date();
+            $form.find('#submission-time').val(sentAt.toISOString());
+            $form.find('#local-time').val(sentAt.toLocaleString({{ t.js.locale | jsonify }}));
+
+            $.ajax({
+                url: $form.attr('action'),
+                type: 'POST',
+                data: $form.serialize(),
+                headers: { 'Accept': 'application/json' },
+                dataType: 'json',
+                success: function() {
+                    $form[0].reset();
+                    $form.find('.custom-checkbox').removeClass('checked').attr('aria-checked', 'false');
+                    $form.find('.validation-msg').hide();
+                    $form.find('input, select, textarea').css('border-color', '#ddd');
+                    $btn.text(originalText).prop('disabled', false).css('opacity', '1');
+                    
+                    if ($form.attr('id') === 'bookingForm') {
+                        $('#bookingModal').modal('hide');
+                        setTimeout(function() {
+                            $('#successModal').modal('show');
+                            setTimeout(function() { $('#successModal').modal('hide'); }, 10000);
+                        }, 500);
+                    } else {
+                        $('#sendmessage, #form-message').fadeIn();
+                        setTimeout(function() { $('#sendmessage, #form-message').fadeOut(); }, 10000);
+                    }
+                },
+                error: function() {
+                    alert({{ t.js.error | jsonify }});
+                    $btn.text(originalText).prop('disabled', false).css('opacity', '1');
+                }
+            });
+        });
+
+        // Бисквитки
+        var policyVersion = "v1", expireDays = 5; 
+        var consentKey = 'cookieConsent_NikolaevLaw_' + policyVersion, dateKey = 'cookieDate_NikolaevLaw_' + policyVersion, sessionDismissKey = 'cookieDismissedSession_' + policyVersion; 
+        var storedConsent = null, storedDate = null, sessionDismissed = null;
+        try { storedConsent = localStorage.getItem(consentKey); storedDate = localStorage.getItem(dateKey); sessionDismissed = sessionStorage.getItem(sessionDismissKey); } catch (err) {}
+        var now = new Date().getTime(), showBanner = true;
+
+        if ((storedConsent === 'true' || storedConsent === 'false') && storedDate) {
+            var daysPassed = (now - parseInt(storedDate)) / (1000 * 60 * 60 * 24);
+            if (daysPassed < expireDays) { showBanner = false; } 
+            else { localStorage.removeItem(consentKey); localStorage.removeItem(dateKey); }
+        }
+        if (sessionDismissed === 'true') { showBanner = false; }
+        if (showBanner) { $('#cookie-banner').fadeIn(500); }
+
+        $('#accept-cookies').click(function() {
+            try { localStorage.setItem(consentKey, 'true'); localStorage.setItem(dateKey, new Date().getTime()); } catch (err) {}
+            $('#cookie-banner').fadeOut(500);
+        });
+        // „Х“ = отказ: запомня се като отказ, Google Analytics не се зарежда
+        $('#close-cookie-banner').click(function() {
+            try { localStorage.setItem(consentKey, 'false'); localStorage.setItem(dateKey, new Date().getTime()); } catch (err) {}
+            $('#cookie-banner').fadeOut(500);
+        });
+    });
+
+        $(window).on('load', function(){
+        // Плавно скролиране
+        $('.main-nav li a[href^="#"], .servicelink[href^="#"]').bind('click',function(event){
+            if (isMobileNav() && $(this).parent().hasClass('dropdown-custom')) { return; }
+            var $anchor = $(this), href = $anchor.attr('href'), $target = (href && href.length > 1) ? $(href) : $();
+            if (!$target.length) { event.preventDefault(); return; } // напр. бутонът за език (href="#") — без скачане най-горе
+            $('html, body').stop().animate({ scrollTop: $target.offset().top - 120 }, 1500,'easeInOutExpo');
+            if (isMobileNav()) { $('.main-nav').slideUp(); }
+            event.preventDefault();
+        });
+
+        // Isotope филтрация за началната страница
+        var $container = $('.portfolioContainer');
+        if ($container.length) {
+            $container.isotope({
+                itemSelector: '.Portfolio-box',
+                layoutMode: 'fitRows'
+            });
+
+            $('.elegant-filters').on('click', 'a', function(e) {
+                e.preventDefault();
+                var filterValue = $(this).attr('data-filter');
+                $container.isotope({ filter: filterValue });
+                $('.elegant-filters a').removeClass('is-checked');
+                $(this).addClass('is-checked');
+            });
+
+            $(window).resize(function() {
+                $container.isotope('reLayout');
+            });
+        }
+
+        // Корекция при идване от друга страница
+        if (window.location.hash) {
+            var isRefresh = false;
+            if (window.performance) {
+                var navEntries = window.performance.getEntriesByType("navigation");
+                if (navEntries.length > 0 && navEntries[0].type === "reload") { isRefresh = true; } 
+                else if (window.performance.navigation && window.performance.navigation.type === 1) { isRefresh = true; }
+            }
+            if (!isRefresh) {
+                setTimeout(function() {
+                    var target = $(window.location.hash);
+                    if (target.length) { window.scrollTo(0, target.offset().top - 120); }
+                }, 150);
+            }
+        }
+    });
+</script>
+
+<script>
+(function() {
+    var preloader = document.getElementById('page-preloader');
+    var percentText = document.getElementById('preloader-percent');
+    var progressCircle = document.getElementById('progress-circle');
+    
+    var currentPercent = 0;
+    var maxCircumference = 439.8;
+    var isLoaded = false;
+    var showTimeout;
+
+    // Показва екрана САМО ако зареждането трае повече от 250 милисекунди
+    showTimeout = setTimeout(function() {
+        if (!isLoaded && preloader) {
+            preloader.classList.add('show-preloader');
+        }
+    }, 250);
+
+    var timer = setInterval(function() {
+        if (currentPercent < 90) {
+            currentPercent += Math.floor(Math.random() * 6) + 2;
+            if (currentPercent > 90) currentPercent = 90;
+            updatePreloader(currentPercent);
+        }
+    }, 40);
+
+    // Завършва при пълно зареждане, но най-късно след 4 секунди — за да не остане страницата закрита,
+    // ако някой външен ресурс (шрифт, карта, анализ) се бави
+    function finishPreloader() {
+        if (isLoaded) return;
+        isLoaded = true;
+        clearInterval(timer);
+        
+        var finishTimer = setInterval(function() {
+            if (currentPercent < 100) {
+                currentPercent += 5;
+                if (currentPercent > 100) currentPercent = 100;
+                updatePreloader(currentPercent);
+            } else {
+                clearInterval(finishTimer);
+                clearTimeout(showTimeout);
+                if (preloader) {
+                    preloader.classList.remove('show-preloader');
+                }
+            }
+        }, 15);
+    }
+    window.addEventListener('load', finishPreloader);
+    setTimeout(finishPreloader, 4000);
+
+    function updatePreloader(percent) {
+        if (percentText) percentText.innerText = percent + '%';
+        if (progressCircle) {
+            var offset = maxCircumference - (percent / 100) * maxCircumference;
+            progressCircle.style.strokeDashoffset = offset;
+        }
+    }
+})();
+</script>

@@ -1,0 +1,68 @@
+{%- comment -%} Данни за Google и AI търсачките за кантората (еднакви за всички страници на съответния език). {%- endcomment -%}
+{%- assign lang = page.lang | default: "bg" -%}
+{%- assign t = site.data.i18n[lang] -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "@id": "https://nikolaevlaw.com/#kantora",
+  "name": {{ t.brand | jsonify }},
+  "alternateName": {% if lang == "bg" %}["Адвокатска кантора Николай Николаев", "Адвокат Николай Николаев"]{% else %}["Law Office Nikolay Nikolaev", "Nikolay Nikolaev Law Office"]{% endif %},
+  "url": "https://nikolaevlaw.com{{ t.home | replace: '/index.html', '/' }}",
+  "logo": "https://nikolaevlaw.com{{ t.share_image }}",
+  "image": "https://nikolaevlaw.com{{ t.share_image }}",
+  "telephone": "+359893440797",
+  "email": "kantora.nikolaev@gmail.com",
+  "inLanguage": {{ lang | jsonify }},
+  "availableLanguage": ["bg", "en"],
+  "address": [{
+    "@type": "PostalAddress",
+    "streetAddress": {% if lang == "bg" %}"ул. „Фредерик Жолио-Кюри“ № 20, ж.к. Изгрев"{% else %}"20 Frédéric Joliot-Curie St., Izgrev"{% endif %},
+    "addressLocality": {% if lang == "bg" %}"София"{% else %}"Sofia"{% endif %},
+    "postalCode": "1113",
+    "addressCountry": "BG"
+  },{
+    "@type": "PostalAddress",
+    "streetAddress": {% if lang == "bg" %}"ж.к. Младост 3, бл. 333"{% else %}"Mladost 3, bl. 333"{% endif %},
+    "addressLocality": {% if lang == "bg" %}"София"{% else %}"Sofia"{% endif %},
+    "postalCode": "1712",
+    "addressCountry": "BG"
+  }],
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+    "opens": "09:00",
+    "closes": "18:00"
+  }],
+  "areaServed": {"@type": "Country", "name": {% if lang == "bg" %}"България"{% else %}"Bulgaria"{% endif %}},
+  "sameAs": [
+    "https://www.linkedin.com/in/lawyer-nikolai-nikolaev-7b9400198/",
+    "https://www.facebook.com/profile.php?id=61589813956432",
+    "https://www.instagram.com/lawyer.nikolai.nikolaev/",
+    "https://x.com/lawyer_NN_"
+  ],
+  "founder": {"@id": "https://nikolaevlaw.com/#nikolay-nikolaev"},
+  "employee": [
+    {
+      "@type": "Person",
+      "@id": "https://nikolaevlaw.com/#nikolay-nikolaev",
+      "name": {% if lang == "bg" %}"Николай Николаев"{% else %}"Nikolay Nikolaev"{% endif %},
+      "jobTitle": {% if lang == "bg" %}"Основател и управляващ адвокат"{% else %}"Founder and Managing Attorney"{% endif %},
+      "memberOf": {"@type": "Organization", "name": {% if lang == "bg" %}"Софийска адвокатска колегия"{% else %}"Sofia Bar Association"{% endif %}},
+      "url": "https://nikolaevlaw.com{% if lang == 'bg' %}/kolektiv/advokat-nikolai-nikolaev.html{% else %}/en/kolektiv-en/advokat-nikolai-nikolaev-en.html{% endif %}",
+      "telephone": "+359893440797"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://nikolaevlaw.com/#iva-hairedinska",
+      "name": {% if lang == "bg" %}"Ива Хайрединска"{% else %}"Iva Hairedinska"{% endif %},
+      "jobTitle": {% if lang == "bg" %}"Старши адвокат"{% else %}"Senior Attorney"{% endif %},
+      "memberOf": {"@type": "Organization", "name": {% if lang == "bg" %}"Софийска адвокатска колегия"{% else %}"Sofia Bar Association"{% endif %}},
+      "url": "https://nikolaevlaw.com{% if lang == 'bg' %}/kolektiv/advokat-iva-hairedinska.html{% else %}/en/kolektiv-en/advokat-iva-hairedinska-en.html{% endif %}",
+      "telephone": "+359893440799"
+    }
+  ],
+  "knowsAbout": {% if lang == "bg" %}["Гражданско право", "Търговско право", "Дружествено право", "Семейно и наследствено право", "Трудово право", "Вещно право и етажна собственост", "Административно право", "Наказателноправна защита", "Събиране на вземания", "Обезщетения за непозволено увреждане", "Процесуално представителство"]{% else %}["Civil law", "Commercial law", "Corporate law", "Family and inheritance law", "Employment law", "Property law and condominiums", "Administrative law", "Criminal defence", "Debt collection", "Compensation for tort damages", "Litigation"]{% endif %},
+  "description": {% if lang == "bg" %}"Адвокатска кантора в София: граждански, търговски, семейни, трудови, административни и наказателни дела, събиране на вземания и онлайн консултации. Адвокати Николай Николаев и Ива Хайрединска, Софийска адвокатска колегия."{% else %}"Law office in Sofia, Bulgaria: civil, commercial, family, employment, administrative and criminal matters, debt collection and online consultations. Attorneys Nikolay Nikolaev and Iva Hairedinska, Sofia Bar Association."{% endif %}
+}
+</script>

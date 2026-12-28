@@ -1,0 +1,78 @@
+{%- assign en_posts = site.posts_en | sort: "date" | reverse -%}
+<div class="col-lg-4 col-md-4" style="margin-top: 15px;">
+    
+    <div style="background: #ffffff; padding: 30px; border-radius: 6px; border-top: 4px solid #7cc576; box-shadow: 0 4px 20px rgba(0,0,0,0.06); margin-bottom: 30px;">
+        <div style="display: flex; align-items: center; margin-bottom: 20px;">
+            <i class="fa fa-bullhorn" style="font-size: 24px; color: #7cc576; margin-right: 12px;"></i>
+            <h3 style="font-size: 16px; margin: 0; text-transform: uppercase; color: #001F3F; font-weight: 700; font-family: 'Montserrat', sans-serif;">Latest news</h3>
+        </div>
+        
+        <ul style="list-style: none; padding: 0; margin: 0;">
+            {% for post in en_posts limit:3 %}
+            <li style="margin-bottom: 15px; border-bottom: 1px solid #f5f5f5; padding-bottom: 12px;">
+                <a href="{{ post.url }}" style="color: #111; font-size: 14px; text-decoration: none; font-weight: 600; display: block; transition: color 0.3s; line-height: 1.4; margin-bottom: 5px;" onmouseover="this.style.color='#7cc576'" onmouseout="this.style.color='#111'">{{ post.title }}</a>
+                <span style="font-size: 12px; color: #777; line-height: 1.4; display: block;">{{ post.description }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div style="background: #f9f9f9; padding: 30px; border-radius: 6px; border: 1px solid #eee; text-align: center; margin-bottom: 30px;">
+        <i class="fa fa-envelope-o" style="font-size: 30px; color: #001F3F; margin-bottom: 15px;"></i>
+        <h4 style="font-family: 'Montserrat',sans-serif; font-size: 16px; color: #111; font-weight: 700; margin-bottom: 10px; text-transform: uppercase;">Have a similar case?</h4>
+        <p style="font-size: 13px; color: #666; margin-bottom: 20px; line-height: 1.6;">Contact our team for an individual legal consultation and uncompromising protection.</p>
+        
+        <a href="#zapazi-chas" role="button" class="open-booking-modal" style="display: block; padding: 12px 15px; background: #7cc576; color: #fff; text-decoration: none; border-radius: 4px; font-weight: 700; font-family: 'Montserrat', sans-serif; font-size: 11px; text-transform: uppercase; transition: all 0.3s;" onmouseover="this.style.background='#001F3F';" onmouseout="this.style.background='#7cc576';"> Book an appointment </a>
+    </div>
+
+    <div style="background: #ffffff; padding: 30px; border-radius: 6px; border: 1px solid #eee; box-shadow: 0 4px 20px rgba(0,0,0,0.03); margin-bottom: 30px;">
+        <div style="display: flex; align-items: center; margin-bottom: 20px;">
+            <i class="fa fa-newspaper-o" style="font-size: 24px; color: #001F3F; margin-right: 12px;"></i>
+            <h3 style="font-size: 16px; margin: 0; text-transform: uppercase; color: #001F3F; font-weight: 700; font-family: 'Montserrat', sans-serif;">Archive categories</h3>
+        </div>
+        <ul style="list-style: none; padding: 0; margin: 0 0 20px 0;">
+            <li style="margin-bottom: 12px; border-bottom: 1px solid #f5f5f5; padding-bottom: 8px;">
+                <a href="/en/novini-en/arhiv-en.html#targovski" style="color: #444; font-size: 13px; text-decoration: none; font-weight: 600; display: block; transition: color 0.3s;" onmouseover="this.style.color='#7cc576'" onmouseout="this.style.color='#444'"><i class="fa fa-angle-right" style="color: #7cc576; margin-right: 8px; font-weight: bold;"></i> Commercial law</a>
+            </li>
+            <li style="margin-bottom: 12px; border-bottom: 1px solid #f5f5f5; padding-bottom: 8px;">
+                <a href="/en/novini-en/arhiv-en.html#grazhdanski" style="color: #444; font-size: 13px; text-decoration: none; font-weight: 600; display: block; transition: color 0.3s;" onmouseover="this.style.color='#7cc576'" onmouseout="this.style.color='#444'"><i class="fa fa-angle-right" style="color: #7cc576; margin-right: 8px; font-weight: bold;"></i> Civil law</a>
+            </li>
+            <li style="margin-bottom: 12px; border-bottom: 1px solid #f5f5f5; padding-bottom: 8px;">
+                <a href="/en/novini-en/arhiv-en.html#administrativni" style="color: #444; font-size: 13px; text-decoration: none; font-weight: 600; display: block; transition: color 0.3s;" onmouseover="this.style.color='#7cc576'" onmouseout="this.style.color='#444'"><i class="fa fa-angle-right" style="color: #7cc576; margin-right: 8px; font-weight: bold;"></i> Administrative law</a>
+            </li>
+            <li style="margin-bottom: 12px; border-bottom: 1px solid #f5f5f5; padding-bottom: 8px;">
+                <a href="/en/novini-en/arhiv-en.html#nakazatelno" style="color: #444; font-size: 13px; text-decoration: none; font-weight: 600; display: block; transition: color 0.3s;" onmouseover="this.style.color='#7cc576'" onmouseout="this.style.color='#444'"><i class="fa fa-angle-right" style="color: #7cc576; margin-right: 8px; font-weight: bold;"></i> Criminal law</a>
+            </li>
+            <li style="margin-bottom: 0;">
+                <a href="/en/novini-en/arhiv-en.html#novini" style="color: #444; font-size: 13px; text-decoration: none; font-weight: 600; display: block; transition: color 0.3s;" onmouseover="this.style.color='#7cc576'" onmouseout="this.style.color='#444'"><i class="fa fa-angle-right" style="color: #7cc576; margin-right: 8px; font-weight: bold;"></i> Legal news</a>
+            </li>
+        </ul>
+        <a href="/en/novini-en/arhiv-en.html" style="display: block; text-align: center; padding: 12px 15px; background: #001F3F; color: #fff; text-decoration: none; border-radius: 4px; font-weight: 700; font-family: 'Montserrat', sans-serif; font-size: 11px; text-transform: uppercase; transition: all 0.3s;" onmouseover="this.style.background='#7cc576';" onmouseout="this.style.background='#001F3F';"> View the full archive &rarr; </a>
+    </div>
+
+    <div style="background: #f9f9f9; padding: 30px; border-radius: 6px; border: 1px solid #eee; border-top: 4px solid #001F3F; margin-bottom: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.03);">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <span style="display: block; font-family: 'Montserrat', sans-serif; font-size: 15px; color: #555555; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 12px;"> Our practice areas </span>
+            <div style="width: 40px; height: 2px; background: #001F3F; margin: 0 auto;"></div>
+        </div>
+
+        <h3 style="font-size: 16px; margin-bottom: 15px; border-bottom: 2px solid #001F3F; padding-bottom: 10px; text-transform: uppercase; color: #111; font-weight: 700;">Corporate clients</h3>
+        <ul style="list-style: none; padding: 0; margin: 0 0 30px 0;">
+            <li style="margin-bottom: 12px;"><a href="/en/korporativni-klienti-en/sabirane-na-vzemania-en.html" class="sidebar-link">&rsaquo; Debt collection</a></li>
+            <li style="margin-bottom: 12px;"><a href="/en/korporativni-klienti-en/druzhestveno-i-korporativno-pravo-en.html" class="sidebar-link">&rsaquo; Company and corporate law</a></li>
+            <li style="margin-bottom: 12px;"><a href="/en/korporativni-klienti-en/targovski-sdelki-i-dogovorno-pravo-en.html" class="sidebar-link">&rsaquo; Commercial transactions and contracts</a></li>
+            <li style="margin-bottom: 12px;"><a href="/en/korporativni-klienti-en/trudovo-pravo-schetovodstvo-i-trz-en.html" class="sidebar-link">&rsaquo; Employment law, accounting and payroll</a></li>
+            <li style="margin-bottom: 12px;"><a href="/en/korporativni-klienti-en/nedvizhimi-imoti-i-veshtno-pravo-en.html" class="sidebar-link">&rsaquo; Real estate</a></li>
+            <li style="margin-bottom: 0;"><a href="/en/korporativni-klienti-en/procesualno-predstavitelstvo-en.html" class="sidebar-link">&rsaquo; Litigation</a></li>
+        </ul>
+
+        <h3 style="font-size: 16px; margin-bottom: 15px; border-bottom: 2px solid #001F3F; padding-bottom: 10px; text-transform: uppercase; color: #111; font-weight: 700;">Individuals</h3>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+            <li style="margin-bottom: 12px;"><a href="/en/fizicheski-lica-en/trudovo-pravo-en.html" class="sidebar-link">&rsaquo; Employment law</a></li>
+            <li style="margin-bottom: 12px;"><a href="/en/fizicheski-lica-en/semeino-i-nasledstveno-pravo-en.html" class="sidebar-link">&rsaquo; Family and inheritance law</a></li>
+            <li style="margin-bottom: 12px;"><a href="/en/fizicheski-lica-en/veshtno-pravo-i-etazhna-sobstvenost-en.html" class="sidebar-link">&rsaquo; Property law and condominiums</a></li>
+            <li style="margin-bottom: 0;"><a href="/en/fizicheski-lica-en/administrativno-pravo-en.html" class="sidebar-link">&rsaquo; Administrative law</a></li>
+        </ul>
+    </div>
+
+</div>

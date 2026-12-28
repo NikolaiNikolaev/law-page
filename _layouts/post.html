@@ -1,49 +1,38 @@
 <!doctype html>
-<html lang="bg">
+<html lang="{{ page.lang | default: 'bg' }}">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, maximum-scale=1">
-    <title>{{ page.title }} | Адвокатска кантора Nikolaev & Co</title>
-
-    <meta property="og:site_name" content="Адвокатска кантора Nikolaev & Co">
-    <meta property="og:type" content="article">
-    <meta property="og:title" content="{{ page.title }}">
-    <meta property="og:description" content="{{ page.description }}">
-    <meta name="description" content="{{ page.description }}">
-    <meta property="og:image" content="https://nikolaevlaw.com/img/{{ page.image }}">
-
-    <link rel="icon" href="/favicon.png" type="image/png">
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,300,800italic,700italic,600italic,400italic,300italic,800,700,600" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link href="/css/bootstrap.css" rel="stylesheet" type="text/css">
-    <link href="/css/style.css" rel="stylesheet" type="text/css">
-    <link href="/css/font-awesome.css" rel="stylesheet" type="text/css">
-    <link href="/css/responsive.css" rel="stylesheet" type="text/css">
-    <link href="/css/animate.css" rel="stylesheet" type="text/css">
-    
+    {%- assign lang = page.lang | default: "bg" -%}{%- assign t = site.data.i18n[lang] -%}
+    {%- assign post_img = page.image | prepend: "/img/" -%}
+    {%- comment -%} Заглавие в Google: seo_title (ако е зададено, по-кратко) или заглавието на статията; при кратко заглавие се добавя името на кантората {%- endcomment -%}
+    {%- assign base_title = page.seo_title | default: page.title -%}
+    {%- if base_title.size < 55 -%}{%- capture doc_title -%}{{ base_title }} | {{ t.brand_short }}{%- endcapture -%}{%- else -%}{%- assign doc_title = base_title -%}{%- endif -%}
+    {% include head-meta.html image=post_img doc_title=doc_title %}
+    <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
     <style>
         .article-body p { font-family: 'Lora', serif; font-size: 17px; line-height: 1.8; color: #333; margin-bottom: 25px; text-align: justify; text-indent: 30px; }
         .article-body strong { font-weight: 600; color: #111; }
         .article-body h3 { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 700; color: #001F3F; margin-top: 40px; margin-bottom: 15px; text-transform: none; text-indent: 30px; }
+        .article-body h2 { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 700; color: #001F3F; margin: 40px 0 15px 0; text-transform: none; text-indent: 30px; text-align: left; letter-spacing: 0; line-height: 1.1; }
         .article-body ul { font-family: 'Lora', serif; font-size: 17px; line-height: 1.8; color: #333; margin-bottom: 25px; padding-left: 20px; }
         .article-body ul li { margin-bottom: 10px; }
         .share-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 4px; color: #fff; text-decoration: none; margin-right: 8px; transition: opacity 0.3s; cursor: pointer; border: none; }
         .share-btn:hover { opacity: 0.8; color: #fff; text-decoration: none; }
         .bg-fb { background: #3b5998; } .bg-in { background: #0077b5; } .bg-tw { background: #000000; } .bg-share { background: #7cc576; }
     </style>
+    {% include head-assets.html %}
 </head>
 <body>
 
     {% include header.html %}
+<main id="main-content">
 
     <header class="header" style="padding: 160px 0 120px 0; background: url(/img/финал.jpg) center/cover no-repeat fixed; position: relative; margin-bottom: 50px;">
         <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.6); z-index: 0;"></div>
         <div class="container" style="position: relative; z-index: 1;">
             <div class="animated fadeInDown delay-02s">
-                <h1 style="font-family: 'Montserrat',sans-serif; font-size: 42px; color: #fff; margin: 0; text-transform: uppercase; text-align: center; letter-spacing: -1px;">
-                    Правни новини и анализи
-                </h1>
+                <div class="h1" style="font-family: 'Montserrat',sans-serif; font-size: 42px; font-weight: 400; color: #fff; margin: 0; text-transform: uppercase; text-align: center; letter-spacing: -1px;">
+                    {{ t.post_banner }}
+                </div>
             </div> 
         </div>
     </header>
@@ -54,26 +43,26 @@
                 
                 <div class="col-lg-8 col-md-8" style="padding-right: 30px;">
                     <div style="font-family: 'Open Sans', sans-serif; font-size: 12px; margin-bottom: 25px; padding-bottom: 10px;">
-                        <a href="/index.html#header" style="color: #001F3F; text-decoration: none; font-weight: 600;"><i class="fa fa-home"></i> Начало</a> 
+                        <a href="{{ t.url.index }}#header" style="color: #001F3F; text-decoration: none; font-weight: 600;"><i class="fa fa-home"></i> {{ t.home_label }}</a> 
                         <span style="margin: 0 8px; color: #ccc;">&raquo;</span> 
-                        <a href="/novini/arhiv.html" style="color: #001F3F; text-decoration: none; font-weight: 600;">Архив новини</a> 
+                        <a href="{{ t.url.archive }}" style="color: #001F3F; text-decoration: none; font-weight: 600;">{{ t.archive_label }}</a> 
                         <span style="margin: 0 8px; color: #ccc;">&raquo;</span> 
-                        <span style="color: #7cc576; font-weight: 700;">{{ page.title }}</span>
+                        <span style="color: #2e7d32; font-weight: 700;">{{ page.title }}</span>
                     </div>
                     
-                    <h2 style="margin-bottom: 15px; margin-top: 0; font-size: 34px; text-align: left; text-transform: none; color: #111; letter-spacing: -0.5px; font-weight: 700; font-family: 'Montserrat', sans-serif; line-height: 1.3;">
+                    <h1 style="margin-bottom: 15px; margin-top: 0; font-size: 34px; text-align: left; text-transform: none; color: #111; letter-spacing: -0.5px; font-weight: 700; font-family: 'Montserrat', sans-serif; line-height: 1.3;">
                         {{ page.title }}
-                    </h2>
+                    </h1>
                     
                     <div style="display: flex; align-items: center; flex-wrap: wrap; margin-bottom: 30px; border-bottom: 1px solid #eee; border-top: 1px solid #eee; padding: 12px 0; font-size: 12px; color: #888; font-family: 'Montserrat', sans-serif;">
                         <div style="margin-right: 25px;">
-                            <a href="/novini/arhiv.html#{{ page.category_link }}" style="background: #e8f5e9; color: #7cc576; padding: 5px 12px; border-radius: 4px; text-decoration: none; font-weight: 700; text-transform: uppercase;">
+                            <a href="/novini/arhiv.html#{{ page.category_link }}" style="background: #e8f5e9; color: #2e7d32; padding: 5px 12px; border-radius: 4px; text-decoration: none; font-weight: 700; text-transform: uppercase;">
                                 <i class="fa fa-folder-open" style="margin-right: 5px;"></i> {{ page.category }}
                             </a>
                         </div>
                         <div style="margin-right: 25px; margin-top: 5px; margin-bottom: 5px;">
                             <i class="fa fa-user" style="color: #ccc; margin-right: 6px; font-size: 14px;"></i>
-                            Автор: <span style="color: #001F3F; font-weight: 700;">{{ page.author }}</span>
+                            {{ t.author_label }}: <span style="color: #001F3F; font-weight: 700;">{%- assign au = site.data.authors[page.author] -%}{%- if lang == "en" and au -%}{{ au.name_en }}{%- else -%}{{ page.author }}{%- endif -%}</span>
                         </div>
                         <div style="margin-top: 5px; margin-bottom: 5px; font-weight: 600;">
                             <i class="fa fa-calendar" style="color: #ccc; margin-right: 6px; font-size: 14px;"></i>
@@ -83,13 +72,19 @@
 
                     <img src="/img/{{ page.image }}" alt="{{ page.title }}" style="width: 100%; max-height: 400px; object-fit: cover; border-radius: 6px; margin-bottom: 35px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
 
+                    {% include ai-summary.html %}
+
                     <div class="article-body">
                         {{ content }}
                     </div>
 
+                    {% include page-faq.html %}
+                    {% include post-author.html %}
+                    {% include related-posts.html %}
+
                 </div>
 
-                {% include sidebar.html %}
+                {% if lang == "en" %}{% include sidebar-en.html %}{% else %}{% include sidebar.html %}{% endif %}
                 
             </div>
         </div>
@@ -103,19 +98,20 @@
                 if (navigator.share) {
                     try {
                         await navigator.share({
-                            title: '{{ page.title }}',
-                            text: '{{ page.description }}',
+                            title: {{ page.title | jsonify }},
+                            text: {{ page.description | jsonify }},
                             url: window.location.href
                         });
-                    } catch (err) { console.log('Споделянето беше отказано.'); }
+                    } catch (err) { console.log('share cancelled'); }
                 } else {
-                    alert('Вашето устройство не поддържа системно меню за споделяне. Моля, копирайте линка.');
+                    alert({{ t.share_unsupported | jsonify }});
                 }
             });
         }
     });
     </script>
 
-    {% include footer.html %}
+    </main>
+{% if lang == "en" %}{% include footer-en.html %}{% else %}{% include footer.html %}{% endif %}
 </body>
 </html>
